@@ -46,11 +46,11 @@ export default function CaseBoard({ cases, fx }: { cases: Record<string, CaseIte
       <p className="mt-5 text-sm" aria-live="polite"><b className="num text-lg text-ink">{rows.length}</b>件</p>
       <ul id="case-list" className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {rows.slice(0, limit).map((c) => (
-          <li key={c.id} className="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-card">
+          <li key={c.id} className="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-card transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-lift">
             <div className="flex flex-wrap items-center gap-1.5"><EvidenceBadge value={c.evidence} />{KIND[c.kind] !== EVIDENCE[c.evidence].label && <Badge className="border border-line text-ink-2">{KIND[c.kind]}</Badge>}{!c.body_checked && <Badge className="border border-line text-ink-2">本文は未確認</Badge>}<span className="ml-auto text-xs font-bold text-ink-3">{REGION[c.region]}</span></div>
             <h2 className="jp-break mt-3 leading-snug font-bold">{c.title}</h2>
             {c.note && <p className="mt-2 text-sm">{c.note}</p>}
-            {c.monthly_revenue && <p className="num mt-3 text-2xl font-semibold text-brand-ink">{money(c.monthly_revenue.amount, c.monthly_revenue.currency)}<span className="ml-2 text-xs font-bold text-ink-3">/月　約{yen(toYen(c.monthly_revenue.amount, c.monthly_revenue.currency, fx))}</span></p>}
+            {c.monthly_revenue && <p className="num mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight text-ink">{money(c.monthly_revenue.amount, c.monthly_revenue.currency)}<span className="ml-2 text-xs font-bold tracking-normal text-ink-3">/月　約{yen(toYen(c.monthly_revenue.amount, c.monthly_revenue.currency, fx))}</span></p>}
             <div className="mt-auto pt-4">
               {c.metrics && <p className="num flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-ink-3"><span className="inline-flex items-center gap-1"><Eye className="size-3.5" aria-label="表示回数" />{c.metrics.views.toLocaleString('ja-JP')}</span>{c.metrics.views >= 100 ? <><span>いいね率 {c.metrics.like_rate}%</span><span>保存率 {c.metrics.bookmark_rate}%</span></> : <span>表示が少なく率は参考外</span>}</p>}
               <p className="mt-3 flex items-center justify-between gap-3 text-xs text-ink-3"><span className="num">{c.posted_at ?? '日付不明'}</span><a href={c.url} target="_blank" rel="noopener nofollow" className="inline-flex items-center gap-1 text-sm font-bold text-brand-ink underline-offset-4 hover:underline">{CHANNEL[c.channel]}で見る<ExternalLink className="size-3.5" aria-hidden /></a></p>
@@ -58,7 +58,7 @@ export default function CaseBoard({ cases, fx }: { cases: Record<string, CaseIte
           </li>
         ))}
       </ul>
-      {rows.length === 0 && <p className="rounded-2xl border border-dashed border-line py-14 text-center font-bold text-ink">条件に合う事例がありません</p>}
+      {rows.length === 0 && <p className="rounded-2xl border border-dashed border-line-strong py-14 text-center font-bold text-ink">条件に合う事例がありません</p>}
       {rows.length > limit && <div className="mt-8 text-center"><Button variant="outline" onClick={() => setLimit((l) => l + PAGE)}>さらに{Math.min(PAGE, rows.length - limit)}件を見る</Button></div>}
     </div>
   );

@@ -21,7 +21,7 @@ const KEYS = ['price', 'count', 'variable', 'fixed', 'hoursPer', 'baseHours', 'r
 const hrs = (n: number) => `${Number(n.toFixed(1)).toLocaleString('ja-JP')}時間`;
 
 export const Disclaimer = ({ className }: { className?: string }) => (
-  <p className={cn('flex items-start gap-2 text-sm font-bold text-sun-ink', className)}><Info className="mt-0.5 size-4" aria-hidden />※入力値による試算です。収益を保証するものではありません。</p>
+  <p className={cn('flex items-start gap-2 text-sm font-bold text-ink-2', className)}><Info className="mt-0.5 size-4 text-warn" aria-hidden />※入力値による試算です。収益を保証するものではありません。</p>
 );
 
 export default function Simulator() {
@@ -58,8 +58,8 @@ export default function Simulator() {
       <div role="group" aria-label="稼ぎ方の型" className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:px-0">
         {PRESETS.map((x) => (
           <button key={x.id} type="button" aria-pressed={x.id === pid} onClick={() => { setPid(x.id); setV(x.values); }}
-            className={cn('flex w-36 shrink-0 flex-col items-start gap-3 rounded-2xl border-2 p-4 text-left text-sm font-bold transition-colors md:w-auto', x.id === pid ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line bg-surface text-ink hover:border-brand')}>
-            <x.icon className="size-6" aria-hidden /><span className="jp-break">{x.name}</span>
+            className={cn('flex w-36 shrink-0 flex-col items-start gap-3 rounded-xl border p-4 text-left text-sm font-bold transition-colors md:w-auto', x.id === pid ? 'border-brand bg-brand-soft text-ink ring-1 ring-brand ring-inset [&>svg]:text-brand-ink' : 'border-line bg-surface text-ink-2 shadow-card hover:border-line-strong hover:text-ink [&>svg]:text-ink-3')}>
+            <x.icon className="size-5" aria-hidden /><span className="jp-break">{x.name}</span>
           </button>
         ))}
       </div>
@@ -83,17 +83,17 @@ export default function Simulator() {
         </Card>
 
         <div className="order-1 space-y-6 lg:col-start-2">
-          <Card className="overflow-hidden">
+          <Card className="edge overflow-hidden">
             <div className="flex flex-wrap gap-x-10 gap-y-4 p-6 md:p-8" aria-live="polite">
-              <div><p className="text-sm font-bold text-ink-3">1か月の利益（税金の前）</p><p className={cn('num mt-1 text-[2.6rem] leading-none font-semibold md:text-6xl', r.profit < 0 ? 'text-danger' : 'text-ink')}>{yen(r.profit)}</p></div>
-              <div className="sm:ml-auto sm:text-right"><p className="text-sm font-bold text-ink-3">実効時給</p><p className={cn('num mt-1 text-3xl font-semibold md:text-4xl', (r.hourly ?? 0) < 0 ? 'text-danger' : 'text-brand-ink')}>{r.hourly === null ? '—' : yenExact(r.hourly)}</p></div>
+              <div><p className="text-sm font-bold text-ink-3">1か月の利益（税金の前）</p><p className={cn('num mt-1 text-5xl leading-none font-semibold tracking-tight md:text-7xl', r.profit < 0 ? 'text-danger' : 'text-ink')}>{yen(r.profit)}</p></div>
+              <div className="sm:ml-auto sm:text-right"><p className="text-sm font-bold text-ink-3">実効時給</p><p className={cn('num mt-1 text-3xl font-semibold tracking-tight md:text-4xl', (r.hourly ?? 0) < 0 ? 'text-danger' : 'text-brand-ink')}>{r.hourly === null ? '—' : yenExact(r.hourly)}</p></div>
             </div>
             <dl className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
               {[['月商', yen(r.revenue)], ['粗利', yen(r.gross)], ['利益率', r.margin === null ? '—' : `${Math.round(r.margin * 100)}%`], ['損益分岐', r.breakeven === null ? '届かない' : `${r.breakeven}${p.unit}`]].map(([k, x], i) => (
-                <div key={k} className={cn('border-line px-6 py-4', i % 2 === 1 && 'border-l', i > 1 && 'border-t sm:border-t-0', i === 2 && 'sm:border-l')}><dt className="text-xs font-bold text-ink-3">{k}</dt><dd className="num text-xl font-semibold text-ink">{x}</dd></div>
+                <div key={k} className={cn('border-line px-6 py-4', i % 2 === 1 && 'border-l', i > 1 && 'border-t sm:border-t-0', i === 2 && 'sm:border-l')}><dt className="text-xs font-bold text-ink-3">{k}</dt><dd className="num text-2xl font-semibold tracking-tight text-ink">{x}</dd></div>
               ))}
             </dl>
-            <Disclaimer className="bg-sun-soft px-6 py-3" />
+            <Disclaimer className="border-t border-line bg-sunken px-6 py-3" />
           </Card>
           {over && (
             <p role="status" className="flex items-start gap-2 rounded-2xl border border-danger/50 bg-surface p-4 text-sm font-bold text-ink"><TriangleAlert className="mt-0.5 size-4 text-danger" aria-hidden />必要な時間は{hrs(r.hours)}で、使える{hrs(v.capacity)}を超えています。数を減らすか、1{p.unit}の時間を短くする工夫が要ります。</p>
@@ -112,15 +112,15 @@ export default function Simulator() {
         </div>
       </div>
       {/* 画面を下へ動かしても、結果と免責が必ず見えるようにする */}
-      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[3] border-t border-line bg-surface px-5 py-2 md:bottom-0 md:flex md:items-center md:justify-center md:gap-10 md:py-3">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[3] border-t border-line glass px-5 py-2 md:bottom-0 md:flex md:items-center md:justify-center md:gap-10 md:py-3">
         <p className="flex items-baseline justify-between gap-3 text-xs text-ink-3">利益<b className={cn('num text-base', r.profit < 0 ? 'text-danger' : 'text-ink')}>{yen(r.profit)}</b>時給<b className="num text-base text-ink">{r.hourly === null ? '—' : yenExact(r.hourly)}</b></p>
-        <p className="text-[0.68rem] font-bold text-sun-ink md:text-sm">※入力値による試算です。収益を保証するものではありません。</p>
+        <p className="flex items-center gap-1.5 text-[0.68rem] font-bold text-ink-2 md:text-sm"><Info className="size-3.5 text-warn md:size-4" aria-hidden />※入力値による試算です。収益を保証するものではありません。</p>
       </div>
     </div>
   );
 }
 
-const tick = { fontSize: 11, fill: 'var(--app-ink-3)' };
+const tick = { fontSize: 12, fill: 'var(--app-ink-2)' };
 function BreakevenChart({ v, unit, max, breakeven }: { v: Inputs; unit: string; max: number; breakeven: number | null }) {
   const { ref, width } = useWidth();
   const top = Math.min(max, Math.max(Math.ceil(v.count * 1.6), Math.ceil((breakeven ?? 0) * 1.6), 4));
@@ -128,7 +128,7 @@ function BreakevenChart({ v, unit, max, breakeven }: { v: Inputs; unit: string; 
   const data = Array.from({ length: n + 1 }, (_, i) => { const c = (top / n) * i; return { c, revenue: v.price * c, cost: v.fixed + v.variable * c }; });
   return (
     <>
-      <ul className="mt-2 flex gap-5 text-sm"><li className="flex items-center gap-2"><span className="h-0.5 w-5 bg-[var(--chart-1)]" />売上</li><li className="flex items-center gap-2"><span className="h-0.5 w-5 bg-[var(--chart-2)]" />原価と固定費</li></ul>
+      <ul className="mt-2 flex gap-5 text-sm"><li className="flex items-center gap-2"><span className="h-0 w-6 border-t-[3px] border-(--chart-1)" />売上</li><li className="flex items-center gap-2"><span className="h-0 w-6 border-t-[3px] border-dashed border-(--chart-cost)" />原価と固定費</li></ul>
       <div ref={ref} className="mt-3 h-64" role="img" aria-label={`売上と費用の折れ線グラフ。${breakeven === null ? 'この条件では黒字になりません' : `${breakeven}${unit}で黒字になります`}`}>
         {width > 0 && (
           <LineChart width={width} height={256} data={data} margin={{ top: 22, right: 22, bottom: 0, left: 0 }}>
@@ -137,11 +137,11 @@ function BreakevenChart({ v, unit, max, breakeven }: { v: Inputs; unit: string; 
             <YAxis tick={tick} width={58} axisLine={false} tickLine={false} tickFormatter={(x: number) => (x === 0 ? '0' : yen(x))} />
             <Tooltip isAnimationActive={false} cursor={{ stroke: 'var(--app-ink-3)' }} content={({ active, payload }) => {
               const d = active ? (payload?.[0]?.payload as (typeof data)[number] | undefined) : undefined;
-              return d ? <div className="rounded-xl border border-line bg-surface p-3 text-sm shadow-lift"><b className="text-ink">{Number(d.c.toFixed(1))}{unit}</b><p>売上 {yen(d.revenue)}</p><p>費用 {yen(d.cost)}</p><p className="font-bold text-ink">差 {yen(d.revenue - d.cost)}</p></div> : null;
+              return d ? <div className="rounded-xl border border-line-strong bg-surface p-3 text-sm shadow-lift"><b className="text-ink">{Number(d.c.toFixed(1))}{unit}</b><p>売上 {yen(d.revenue)}</p><p>費用 {yen(d.cost)}</p><p className="font-bold text-ink">差 {yen(d.revenue - d.cost)}</p></div> : null;
             }} />
             <ReferenceLine x={Math.min(v.count, top)} stroke="var(--app-ink-3)" strokeDasharray="3 4" label={{ value: '現在', position: 'top', fontSize: 11, fontWeight: 700, fill: 'var(--app-ink)' }} />
-            <Line dataKey="cost" stroke="var(--chart-2)" strokeWidth={2.5} dot={false} isAnimationActive={false} />
-            <Line dataKey="revenue" stroke="var(--chart-1)" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+            <Line dataKey="cost" stroke="var(--chart-cost)" strokeWidth={2.5} strokeDasharray="7 5" dot={false} isAnimationActive={false} />
+            <Line dataKey="revenue" stroke="var(--chart-1)" strokeWidth={3} dot={false} isAnimationActive={false} />
             {breakeven !== null && breakeven <= top && <ReferenceDot x={breakeven} y={v.price * breakeven} r={6} fill="var(--app-ink)" stroke="var(--app-surface)" strokeWidth={2} />}
           </LineChart>
         )}
@@ -151,7 +151,7 @@ function BreakevenChart({ v, unit, max, breakeven }: { v: Inputs; unit: string; 
 }
 function BreakdownChart({ revenue, variable, fixed, profit }: { revenue: number; variable: number; fixed: number; profit: number }) {
   const { ref, width } = useWidth();
-  const data = [{ k: '月商', n: revenue, c: 'var(--chart-muted)' }, { k: '原価・API代', n: variable, c: 'var(--chart-2)' }, { k: '固定費', n: fixed, c: 'var(--chart-2)' }, { k: '利益', n: profit, c: profit < 0 ? 'var(--app-danger)' : 'var(--chart-1)' }];
+  const data = [{ k: '月商', n: revenue, c: 'var(--chart-muted)' }, { k: '原価・API代', n: variable, c: 'var(--chart-cost)' }, { k: '固定費', n: fixed, c: 'var(--chart-cost)' }, { k: '利益', n: profit, c: profit < 0 ? 'var(--app-danger)' : 'var(--chart-1)' }];
   return (
     <div ref={ref} className="mt-3 h-44" role="img" aria-label={data.map((d) => `${d.k} ${yen(d.n)}`).join('、')}>
       {width > 0 && (

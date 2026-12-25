@@ -12,11 +12,11 @@ const active = (href: string) => (href === '/' ? path === '/' || path.startsWith
 	<slot name="sidebar" slot="sidebar" />
 	<slot />
 </Default>
-<nav class="app fixed inset-x-0 bottom-0 z-[4] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden print:hidden" aria-label="メイン（下部）">
+<nav class="app fixed inset-x-0 bottom-0 z-[4] grid grid-cols-5 border-t border-line glass pb-[env(safe-area-inset-bottom)] md:hidden print:hidden" aria-label="メイン（下部）">
 	{NAV.map((n) => {
 		const Icon = ICON[n.icon];
 		return (
-			<a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class="flex h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-bold text-ink-3 aria-[current=page]:text-brand-ink">
+			<a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class="relative flex h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-bold text-ink-2 before:absolute before:inset-x-5 before:-top-px before:h-0.5 before:rounded-full aria-[current=page]:text-ink aria-[current=page]:before:grad aria-[current=page]:[&_svg]:text-brand-ink">
 				<Icon className="size-[1.35rem]" aria-hidden="true" />
 				{n.label}
 			</a>

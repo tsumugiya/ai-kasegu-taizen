@@ -7,115 +7,139 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
+/* アクセントと灰色の階調は starlight-tailwind の既定（Indigo / Zinc）をそのまま使う。 */
 @theme {
   --font-sans: 'LINE Seed JP', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
   --font-num: 'Outfit Variable', 'LINE Seed JP', sans-serif;
-  /* つむぎやグリーン #265b43 を 800 に置いた階調。Starlight 側もこれを使う。 */
-  --color-accent-50: #effaf4;
-  --color-accent-100: #d8f3e3;
-  --color-accent-200: #b0e6ca;
-  --color-accent-300: #7dd3aa;
-  --color-accent-400: #47b985;
-  --color-accent-500: #249d69;
-  --color-accent-600: #177f54;
-  --color-accent-700: #1f6b4b;
-  --color-accent-800: #265b43;
-  --color-accent-900: #1b4532;
-  --color-accent-950: #0f2c20;
-  --color-gray-50: #f6faf8;
-  --color-gray-100: #ecf3ef;
-  --color-gray-200: #dbe6e0;
-  --color-gray-300: #bccbc3;
-  --color-gray-400: #8fa399;
-  --color-gray-500: #53675e;
-  --color-gray-600: #45584f;
-  --color-gray-700: #2f4038;
-  --color-gray-800: #1a2822;
-  --color-gray-900: #0f1915;
-  --color-gray-950: #0a120f;
 }
 
 /* 自作画面の色。ライト/ダークは Starlight と同じ data-theme だけで切り替わる。 */
 @theme inline {
   --color-canvas: var(--app-canvas);
+  --color-elevated: var(--app-elevated);
   --color-surface: var(--app-surface);
   --color-sunken: var(--app-sunken);
+  --color-hover: var(--app-hover);
+  --color-track: var(--app-track);
   --color-ink: var(--app-ink);
   --color-ink-2: var(--app-ink-2);
   --color-ink-3: var(--app-ink-3);
   --color-line: var(--app-line);
+  --color-line-strong: var(--app-line-strong);
   --color-brand: var(--app-brand);
   --color-brand-ink: var(--app-brand-ink);
   --color-brand-soft: var(--app-brand-soft);
   --color-on-brand: var(--app-on-brand);
-  --color-sun: var(--app-sun);
-  --color-sun-soft: var(--app-sun-soft);
-  --color-sun-ink: var(--app-sun-ink);
+  --color-warn: var(--app-warn);
   --color-danger: var(--app-danger);
   --shadow-card: var(--app-shadow-card);
   --shadow-lift: var(--app-shadow-lift);
 }
 
+/* 進捗・スライダー・線に使う Indigo→Cyan。文字を載せる面は grad-cta */
+@utility grad { background-image: var(--app-grad); }
+@utility grad-cta { background-image: var(--app-grad-cta); }
+
 @layer base {
-  :root {
-    --app-canvas: #0f1915;
-    --app-surface: #16231d;
-    --app-sunken: #1d2d26;
-    --app-ink: #eef6f1;
-    --app-ink-2: #b9cac1;
-    --app-ink-3: #8fa399;
-    --app-line: #2a3c33;
-    --app-brand: #47b985;
-    --app-brand-ink: #8be0b7;
-    --app-brand-soft: #1b3a2c;
-    --app-on-brand: #07150e;
-    --app-sun: #f2ab35;
-    --app-sun-soft: #3a2c10;
-    --app-sun-ink: #f8cb7c;
-    --app-danger: #f08a7c;
-    --app-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-    --app-shadow-lift: 0 18px 40px -16px rgb(0 0 0 / 0.7);
-    --cat-client-work: #1fa06c;
-    --cat-advisory: #c97f12;
-    --cat-development: #4f7fe0;
-    --cat-product: #d4568c;
-    --cat-content: #8f6bdc;
-    --cat-emerging: #1597a5;
-    --chart-1: #1fa06c;
-    --chart-2: #c97f12;
-    --chart-3: #4f7fe0;
-    --chart-muted: #3d5148;
-    --chart-grid: #263830;
+  /* .on-dark は、ライト表示でも暗いままにする部品（ヒーローのカード束）に付ける */
+  :root, .on-dark {
+    --app-canvas: #09090b;
+    --app-elevated: #111114;
+    --app-surface: #18181b;
+    --app-sunken: #222227;
+    --app-hover: #222227;
+    --app-track: #3a3a44;
+    --app-ink: #fafafa;
+    --app-ink-2: #d4d4d8;
+    --app-ink-3: #a1a1aa;
+    --app-line: #2e2e36;
+    --app-line-strong: #4b4b57;
+    --app-brand: #818cf8;
+    --app-brand-ink: #a5b4fc;
+    --app-brand-soft: rgb(99 102 241 / 0.16);
+    --app-on-brand: #09090b;
+    --app-warn: #fbbf24;
+    --app-danger: #f87171;
+    --app-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.4);
+    --app-shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.8);
+    --app-grad: linear-gradient(100deg, #6366f1, #22d3ee);
+    --app-grad-cta: linear-gradient(100deg, #818cf8, #22d3ee);
+    --app-grad-text: linear-gradient(100deg, #818cf8 5%, #22d3ee 95%);
+    --app-dot: rgb(255 255 255 / 0.13);
+    --app-glow-1: rgb(99 102 241 / 0.24);
+    --app-glow-2: rgb(56 130 246 / 0.14);
+    --tint-bg: 16%;
+    --tint-line: 34%;
+    --cat-client-work: #6366f1;
+    --cat-client-work-ink: #a5b4fc;
+    --cat-advisory: #10b981;
+    --cat-advisory-ink: #6ee7b7;
+    --cat-development: #0ea5e9;
+    --cat-development-ink: #7dd3fc;
+    --cat-product: #8b5cf6;
+    --cat-product-ink: #c4b5fd;
+    --cat-content: #f43f5e;
+    --cat-content-ink: #fda4af;
+    --cat-emerging: #f59e0b;
+    --cat-emerging-ink: #fcd34d;
+    --cat-neutral: #a1a1aa;
+    --cat-neutral-ink: #d4d4d8;
+    --level-low: #10b981;
+    --level-mid: #38bdf8;
+    --level-high: #f59e0b;
+    --level-max: #f43f5e;
+    --chart-1: #818cf8;
+    --chart-1-end: #22d3ee;
+    --chart-2: #f59e0b;
+    --chart-2-end: #fcd34d;
+    --chart-cost: #fb7185;
+    --chart-muted: #71717a;
+    --chart-grid: #35353e;
   }
   :root[data-theme='light'] {
-    --app-canvas: #f6faf8;
+    --app-canvas: #ffffff;
+    --app-elevated: #f8fafc;
     --app-surface: #ffffff;
-    --app-sunken: #ecf3ef;
-    --app-ink: #12211a;
-    --app-ink-2: #3f5249;
-    --app-ink-3: #53675e;
-    --app-line: #dbe6e0;
-    --app-brand: #265b43;
-    --app-brand-ink: #1f6b4b;
-    --app-brand-soft: #dcf2e6;
+    --app-sunken: #f8fafc;
+    --app-hover: #f4f4f5;
+    --app-track: #e4e4e7;
+    --app-ink: #09090b;
+    --app-ink-2: #52525b;
+    --app-ink-3: #71717a;
+    --app-line: #e4e4e7;
+    --app-line-strong: #a1a1aa;
+    --app-brand: #4f46e5;
+    --app-brand-ink: #4f46e5;
+    --app-brand-soft: #eef2ff;
     --app-on-brand: #ffffff;
-    --app-sun: #f2a41f;
-    --app-sun-soft: #fdf0d5;
-    --app-sun-ink: #7d4f00;
-    --app-danger: #b3402f;
-    --app-shadow-card: 0 1px 2px rgb(18 33 26 / 0.05), 0 6px 18px -12px rgb(18 33 26 / 0.18);
-    --app-shadow-lift: 0 24px 48px -20px rgb(18 33 26 / 0.32);
-    --cat-client-work: #1c8f5f;
-    --cat-advisory: #d98200;
-    --cat-development: #3566c9;
-    --cat-product: #c2417a;
-    --cat-content: #7a54c7;
-    --cat-emerging: #008fa3;
-    --chart-1: #1c8f5f;
-    --chart-2: #d98200;
-    --chart-3: #3566c9;
-    --chart-muted: #c3d3ca;
-    --chart-grid: #e4ece8;
+    --app-warn: #d97706;
+    --app-danger: #dc2626;
+    --app-shadow-card: 0 1px 2px rgb(9 9 11 / 0.05), 0 4px 12px -6px rgb(9 9 11 / 0.06);
+    --app-shadow-lift: 0 2px 4px rgb(9 9 11 / 0.04), 0 20px 40px -16px rgb(9 9 11 / 0.18);
+    --app-grad: linear-gradient(100deg, #4f46e5, #06b6d4);
+    /* 白い文字を載せる面と白地の見出しは、読める濃さで止める */
+    --app-grad-cta: linear-gradient(100deg, #4f46e5 25%, #1d6fd8);
+    --app-grad-text: linear-gradient(100deg, #4f46e5 5%, #0891b2 95%);
+    --app-dot: rgb(9 9 11 / 0.13);
+    --app-glow-1: rgb(99 102 241 / 0.13);
+    --app-glow-2: rgb(14 165 233 / 0.1);
+    --tint-bg: 8%;
+    --tint-line: 26%;
+    --cat-client-work-ink: #4338ca;
+    --cat-advisory-ink: #047857;
+    --cat-development-ink: #0369a1;
+    --cat-product-ink: #6d28d9;
+    --cat-content-ink: #be123c;
+    --cat-emerging-ink: #a84c06;
+    --cat-neutral: #71717a;
+    --cat-neutral-ink: #52525b;
+    --chart-1: #4f46e5;
+    --chart-1-end: #06b6d4;
+    --chart-2: #d97706;
+    --chart-2-end: #fbbf24;
+    --chart-cost: #e11d48;
+    --chart-muted: #a1a1aa;
+    --chart-grid: #e4e4e7;
   }
 
   /* 自作画面と重ね表示の中だけで使う最小限のリセット */
@@ -129,20 +153,74 @@
   .app :where(table) { border-collapse: collapse; width: 100%; }
   .app :where(input, select) { color: inherit; background: transparent; }
   .app { color: var(--app-ink-2); line-height: 1.7; }
+  ::selection { background: rgb(99 102 241 / 0.3); }
 }
 
 @layer components {
-  :root { --sl-nav-height: 4rem; --sl-font: var(--font-sans); --sl-content-width: 46rem; }
+  :root {
+    --sl-nav-height: 4rem;
+    --sl-font: var(--font-sans);
+    --sl-content-width: 46rem;
+    --sl-color-bg: var(--app-canvas);
+    --sl-color-bg-nav: color-mix(in srgb, var(--app-canvas) 82%, transparent);
+    --sl-color-bg-sidebar: var(--app-elevated);
+    --sl-color-text: var(--app-ink-2);
+    --sl-color-text-accent: var(--app-brand-ink);
+    --sl-color-hairline: var(--app-line);
+    --sl-color-hairline-light: var(--app-line);
+    --sl-color-hairline-shade: var(--app-line);
+    /* 手順書の「ヒント」枠をアクセント色にそろえる */
+    --sl-color-purple-low: var(--app-brand-soft);
+    --sl-color-purple: var(--app-brand);
+    --sl-color-purple-high: var(--app-brand-ink);
+  }
   body { background: var(--app-canvas); }
-  :root { --sl-color-bg: var(--app-canvas); --sl-color-bg-nav: var(--app-surface); --sl-color-bg-sidebar: var(--app-canvas); --sl-color-text: var(--app-ink-2); --sl-color-hairline: var(--app-line); --sl-color-hairline-shade: var(--app-line); }
-  :root[data-theme='light'] { --sl-color-text-accent: #1f6b4b; }
-  /* 手順書の「ヒント」枠をサイトの緑にそろえる */
-  :root { --sl-color-purple-low: var(--app-brand-soft); --sl-color-purple: var(--app-brand); --sl-color-purple-high: var(--app-brand-ink); }
 
-  :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--app-sun); outline-offset: 2px; }
+  :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px; }
   .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-feature-settings: 'palt'; }
   .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
   .jp-break { word-break: auto-phrase; text-wrap: balance; }
+
+  /* すりガラス。ヘッダー、下部ナビ、試算の固定バーで共用する */
+  .header, .glass, mobile-starlight-toc nav { background-color: color-mix(in srgb, var(--app-canvas) 82%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
+
+  /* 下に濃いカードが来ても文字が読めるよう、画面下のバーは透けを弱める */
+  .glass { background-color: color-mix(in srgb, var(--app-canvas) 93%, transparent); }
+
+  .grad-text { background: var(--app-grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* 上の辺だけグラデーションで光るカード */
+  .edge { position: relative; }
+  .edge::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--edge, var(--app-grad)); border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+  /* --c（基準の色）と --c-ink（文字の色）から、淡い面・細い枠・読める文字を作る */
+  .tint { background-color: color-mix(in srgb, var(--c) var(--tint-bg), transparent); border: 1px solid color-mix(in srgb, var(--c) var(--tint-line), transparent); color: var(--c-ink); }
+
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(38rem 26rem at 78% 34%, var(--app-glow-1), transparent 70%), radial-gradient(34rem 22rem at 60% 78%, var(--app-glow-2), transparent 70%); }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, var(--app-dot) 1px, transparent 1.5px) 0 0 / 24px 24px; -webkit-mask-image: radial-gradient(70% 85% at 62% 30%, #000, transparent); mask-image: radial-gradient(70% 85% at 62% 30%, #000, transparent); }
+
+  /* ヒーローのカード。カテゴリ色の光る1pxの枠と、暗いガラスの面 */
+  .deck-card {
+    border: 1px solid transparent;
+    background:
+      radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--c) 42%, transparent), transparent 70%) padding-box,
+      radial-gradient(90% 50% at 100% 0%, rgb(56 130 246 / 0.2), transparent 70%) padding-box,
+      linear-gradient(#17171c, #0d0d11) padding-box,
+      linear-gradient(150deg, color-mix(in srgb, var(--c) 75%, white), rgb(255 255 255 / 0.16) 38%, rgb(255 255 255 / 0.1) 65%, #22d3ee) border-box;
+    box-shadow: 0 30px 60px -24px rgb(9 9 11 / 0.55), 0 0 40px -18px rgb(99 102 241 / 0.7);
+  }
+
+  /* Starlight のサイドバー。選択中は左の線と淡い面で示す */
+  .sidebar-pane { background-color: var(--app-elevated); }
+  .sidebar-content ul ul li { padding-inline-start: 0; }
+  .sidebar-content a { margin-inline-start: -1px; padding: 0.42em 0.85rem; border-inline-start: 2px solid transparent; border-radius: 0 0.5rem 0.5rem 0; color: var(--app-ink-2); }
+  .sidebar-content a:hover { background: var(--app-hover); color: var(--app-ink); }
+  .sidebar-content a[aria-current='page'],
+  .sidebar-content a[aria-current='page']:is(:hover, :focus) { border-color: var(--app-brand); background: var(--app-brand-soft); color: var(--app-ink); font-weight: 700; }
+  button[data-open-modal] { border-color: var(--app-line); }
+  site-search dialog { background: var(--app-elevated); border-color: var(--app-line); }
+  #starlight__search .pagefind-ui__result-inner { border: 1px solid var(--app-line); border-radius: var(--sl-search-corners); }
+  starlight-menu-button button, .sidebar button[popovertarget], button[popovertarget='starlight__sidebar'] { border: 1px solid var(--app-line); border-radius: 0.5rem; background: var(--app-surface); color: var(--app-ink); box-shadow: none; }
 
   /* 読み物の見出しは画面が大きくても控えめに */
   .sl-markdown-content :is(h2) { font-size: 1.6rem; font-weight: 700; padding-top: 0.75rem; }

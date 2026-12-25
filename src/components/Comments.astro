@@ -8,8 +8,8 @@ const ready = Boolean(GISCUS.repoId && GISCUS.categoryId);
 	{ready ? (
 		<giscus-box class="mt-4 block min-h-64" data-repo={GISCUS.repo} data-repo-id={GISCUS.repoId} data-category={GISCUS.category} data-category-id={GISCUS.categoryId}></giscus-box>
 	) : (
-		<div class="mt-4 rounded-2xl border border-dashed border-brand/50 bg-brand-soft p-6 sm:flex sm:items-start sm:gap-5">
-			<span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-on-brand"><MessagesSquare className="size-6" aria-hidden="true" /></span>
+		<div class="mt-4 rounded-2xl border border-line bg-sunken p-6 sm:flex sm:items-start sm:gap-5">
+			<span class="grid size-11 shrink-0 place-items-center rounded-xl border border-brand/30 bg-brand-soft text-brand-ink"><MessagesSquare className="size-5" aria-hidden="true" /></span>
 			<div class="mt-4 sm:mt-0">
 				<p class="font-bold text-ink">公開後、ここにコメント欄が開きます</p>
 				<p class="mt-1 text-sm">GitHub Discussions と連携し、手順書ごとに質問や結果を共有できます。投稿には GitHub アカウントが必要です。</p>

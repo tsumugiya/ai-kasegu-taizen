@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ArrowRight, BookOpenCheck, Building2, Check, Clock, Code, Coins, Link2, PiggyBank, RotateCcw, Search, SlidersHorizontal, Sprout, Wallet, type LucideIcon } from 'lucide-react';
 import { Badge, EvidenceBadge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { Input, Select } from '../ui/field';
 import { Meter } from '../ui/meter';
-import { catColor, IconTile } from '../ui/method-icon';
+import { catColor, catVars, IconTile } from '../ui/method-icon';
 import { Sheet } from '../ui/sheet';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { MethodDetail, PriceRow } from './MethodDetail';
@@ -119,7 +119,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
   return (
     <MotionConfig reducedMotion="user" transition={{ type: 'spring', stiffness: 380, damping: 36 }}>
       <section id="shindan" className="wrap scroll-mt-24" aria-labelledby="shindan-title">
-        <div className="rounded-[2rem] border border-line bg-surface p-6 shadow-card md:p-10">
+        <div className="edge overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-card md:p-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 id="shindan-title" className="text-2xl font-extrabold md:text-3xl">30秒クイック診断</h2>
@@ -136,8 +136,8 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
                     const on = s[q.key] === o.value;
                     return (
                       <button key={o.value} type="button" aria-pressed={on} onClick={() => answer(q.key, o.value)}
-                        className={cn('relative flex min-h-[5.25rem] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 px-1 text-sm font-bold transition-colors', on ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line text-ink-2 hover:border-brand hover:text-ink')}>
-                        <o.icon className="size-6" aria-hidden />{o.label}
+                        className={cn('relative flex min-h-[5.25rem] flex-col items-center justify-center gap-1.5 rounded-xl border px-1 text-sm font-bold transition-colors', on ? 'border-brand bg-brand-soft text-ink ring-1 ring-brand [&>svg]:text-brand-ink' : 'border-line bg-sunken text-ink-2 hover:border-line-strong hover:bg-hover hover:text-ink [&>svg]:text-ink-3')}>
+                        <o.icon className="size-5" aria-hidden />{o.label}
                         {on && <span className="absolute top-2 right-2 grid size-4 place-items-center rounded-full bg-brand text-on-brand"><Check className="size-3 [stroke-width:3.5]" aria-hidden /></span>}
                       </button>
                     );
@@ -148,12 +148,12 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
           </div>
           <div aria-live="polite">
             {diagnosing && (
-              <div className="mt-7 flex flex-col gap-4 rounded-2xl bg-sun-soft p-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sun-ink">
-                  <b className="num text-2xl">{counts.all}</b><b>件が条件に合いました。</b>
-                  {rows[0] && <span className="block text-sm">いちばん合いそうなのは「{rows[0].m.name}」です。</span>}
+              <div className="mt-7 flex flex-col gap-4 rounded-xl border border-brand/40 bg-brand-soft p-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-ink">
+                  <b className="num mr-0.5 text-3xl font-semibold">{counts.all}</b><b>件が条件に合いました。</b>
+                  {rows[0] && <span className="block text-sm text-ink-2">いちばん合いそうなのは「{rows[0].m.name}」です。</span>}
                 </p>
-                <Button variant="sun" asChild><a href="#zukan" className="text-[#2b1b00]!">結果を見る<ArrowRight aria-hidden /></a></Button>
+                <Button variant="cta" asChild><a href="#zukan" className="text-on-brand!">結果を見る<ArrowRight aria-hidden /></a></Button>
               </div>
             )}
           </div>
@@ -169,7 +169,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
           <TabsList aria-label="カテゴリ">
             {(['all', ...CATEGORY_KEYS] as const).map((c) => (
               <TabsTrigger key={c} value={c} aria-controls="zukan-list">
-                {c !== 'all' && <span className="size-2.5 rounded-full ring-2 ring-surface" style={{ background: catColor(c) }} />}
+                {c !== 'all' && <span className="size-2 rounded-full" style={{ background: catColor(c) }} />}
                 {c === 'all' ? 'すべて' : CATEGORY[c].label}<span className="num text-xs opacity-90">{counts[c] ?? 0}</span>
               </TabsTrigger>
             ))}
@@ -186,7 +186,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
         <div className="mt-6 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
           <p aria-live="polite"><b className="num text-lg text-ink">{rows.length}</b>件を表示{dirty && <button type="button" className="ml-3 font-bold text-brand-ink underline underline-offset-4" onClick={reset}>条件をすべて外す</button>}</p>
           <label className="flex items-center gap-2 text-xs font-bold text-ink-3">並び順
-            <select value={s.sort} onChange={(e) => set({ sort: e.target.value })} className="h-9 rounded-lg border border-line bg-surface px-2 text-sm font-bold text-ink [&>option]:bg-surface">
+            <select value={s.sort} onChange={(e) => set({ sort: e.target.value })} className="h-9 rounded-lg border border-line bg-surface px-2 text-sm font-bold text-ink dark:bg-hover [&>option]:bg-surface">
               {diagnosing && <option value="match">おすすめ度</option>}<option value="no">図鑑番号</option><option value="easy">やさしい順</option><option value="quiet">すいている順</option>
             </select>
           </label>
@@ -202,7 +202,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
           </AnimatePresence>
         </ul>
         {rows.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-line py-16 text-center">
+          <div className="rounded-2xl border border-dashed border-line-strong py-16 text-center">
             <p className="font-bold text-ink">条件に合う手法がありません</p>
             <p className="mt-1 text-sm">条件を1つ外すと見つかるかもしれません。</p>
             <Button className="mt-5" variant="outline" onClick={reset}>条件をすべて外す</Button>
@@ -223,34 +223,35 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
 
 function MethodCard({ m, fx, score, top, onOpen }: { m: Method; fx: Fx; score: number | null; top: boolean; onOpen: (el: HTMLElement) => void }) {
   return (
-    <article className={cn('group relative flex h-full flex-col rounded-3xl border bg-surface p-6 shadow-card transition-[box-shadow,border-color] hover:shadow-lift', top ? 'border-sun ring-2 ring-sun' : 'border-line hover:border-brand')}>
-      <div className="flex items-start gap-4">
+    <article style={{ ...catVars(m.category), '--edge': top ? undefined : 'linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 25%, transparent))' } as CSSProperties}
+      className={cn('edge group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-surface p-5 shadow-card transition-[box-shadow,border-color] hover:shadow-lift has-[h3_a:focus-visible]:ring-2 has-[h3_a:focus-visible]:ring-brand', top ? 'border-brand ring-1 ring-brand' : 'border-line hover:border-(--c)')}>
+      <div className="flex items-start gap-3.5">
         <IconTile name={m.icon} category={m.category} />
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold text-ink-3"><span className="num">No.{String(m.no).padStart(2, '0')}</span>　{CATEGORY[m.category].short}</p>
-          <h3 className="jp-break mt-0.5 text-[1.075rem] leading-snug font-extrabold">
+          <p className="flex flex-wrap items-center gap-x-2 text-xs text-ink-3"><span className="num font-semibold">No.{String(m.no).padStart(2, '0')}</span><span className="font-bold text-(--c-ink)">{CATEGORY[m.category].short}</span></p>
+          <h3 className="jp-break mt-0.5 text-[1.0625rem] leading-snug font-bold">
             {/* カード全体を押せるようにし、JavaScript がなくても専用ページへ進める */}
-            <a href={`/methods/${m.id}/`} className="after:absolute after:inset-0 after:rounded-3xl"
+            <a href={`/methods/${m.id}/`} className="outline-none after:absolute after:inset-0 after:rounded-2xl"
               onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); onOpen(e.currentTarget); }}>{m.name}</a>
           </h3>
         </div>
-        {score !== null && <div className="-mt-1 text-right"><span className="block text-[0.65rem] font-bold text-ink-3">おすすめ度</span><span className={cn('num text-2xl leading-none font-bold', top ? 'text-sun-ink' : 'text-ink')}>{score}</span></div>}
+        {score !== null && <div className={cn('-mt-1 -mr-1 rounded-lg px-2 py-1.5 text-center', top && 'bg-brand text-on-brand')}><span className={cn('block text-[0.65rem] font-bold', !top && 'text-ink-3')}>おすすめ度</span><span className={cn('num block text-2xl leading-none font-semibold', !top && 'text-ink')}>{score}</span></div>}
       </div>
-      <p className="mt-4 text-sm">{m.summary}</p>
-      <div className="mt-4 space-y-1.5 border-y border-line py-4">
+      <p className="mt-3.5 text-sm">{m.summary}</p>
+      <div className="mt-4 space-y-1.5 rounded-xl border border-line bg-sunken px-3.5 py-3">
         <PriceRow label="日本" price={m.price.jp} fx={fx} />
         <PriceRow label="海外" price={m.price.global} fx={fx} />
       </div>
-      <p className="mt-4 text-[0.8125rem] leading-relaxed"><b className="mr-2 text-ink">現実ライン</b>{m.reality}</p>
-      <div className="mt-auto grid grid-cols-2 gap-5 pt-5">
+      <p className="mt-4 mb-5 text-[0.8125rem] leading-relaxed"><b className="mr-2 text-ink">現実ライン</b>{m.reality}</p>
+      <div className="mt-auto grid grid-cols-2 gap-5">
         <Meter label="難易度" value={m.estimates.difficulty} text={DIFFICULTY[m.estimates.difficulty]!} />
-        <Meter label="混み具合" value={m.estimates.saturation} text={SATURATION[m.estimates.saturation]!} tone="sun" />
+        <Meter label="混み具合" value={m.estimates.saturation} text={SATURATION[m.estimates.saturation]!} />
       </div>
-      <div className="mt-5 flex items-center justify-between gap-2">
-        <div className="flex gap-1.5"><EvidenceBadge value={m.evidence} />{m.playbook && <Badge className="bg-sunken text-ink-2"><BookOpenCheck className="size-3.5" aria-hidden />手順書</Badge>}</div>
+      <div className="mt-5 flex h-10.5 items-end justify-between gap-2 border-t border-line">
+        <div className="flex gap-1.5"><EvidenceBadge value={m.evidence} />{m.playbook && <Badge className="border border-line text-ink-2"><BookOpenCheck className="size-3.5" aria-hidden />手順書</Badge>}</div>
         {m.playbook
-          ? <a href={`/playbooks/${m.playbook}/`} className="relative z-[1] inline-flex items-center gap-1 rounded-lg px-1 py-1 text-sm font-bold text-brand-ink underline-offset-4 hover:underline">始め方<ArrowRight className="size-4" aria-hidden /></a>
-          : <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-ink" aria-hidden>詳細<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>}
+          ? <a href={`/playbooks/${m.playbook}/`} className="relative z-[1] inline-flex items-center gap-1 rounded-lg text-sm font-bold text-brand-ink underline-offset-4 hover:underline">始め方<ArrowRight className="size-4" aria-hidden /></a>
+          : <span className="inline-flex items-center gap-1 text-sm font-bold text-ink-2 transition-colors group-hover:text-brand-ink" aria-hidden>詳細<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>}
       </div>
     </article>
   );
