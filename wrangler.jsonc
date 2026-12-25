@@ -8,8 +8,8 @@
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
-  }
-  // 独自ドメインで公開するときは、上の "}" の後ろに "," を足して次の行を有効にします。
-  // tsumugiya-it.com のゾーンが、デプロイ先と同じ Cloudflare アカウントにあることが条件です。
-  // "routes": [{ "pattern": "ai-taizen.tsumugiya-it.com", "custom_domain": true }]
+  },
+  // 独自ドメインで公開します。tsumugiya-it.com のゾーンが、
+  // デプロイ先と同じ Cloudflare アカウントにあることが条件です。
+  "routes": [{ "pattern": "ai-taizen.tsumugiya-it.com", "custom_domain": true }]
 }
