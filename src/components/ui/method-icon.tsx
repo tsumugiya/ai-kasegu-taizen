@@ -1,4 +1,5 @@
 import * as L from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import type { Category } from '@/lib/types';
 
@@ -8,14 +9,16 @@ export const ICONS = {
 } as const;
 
 export const catColor = (c: Category) => `var(--cat-${c})`;
+/** .tint や .deck-card に渡すカテゴリ色 */
+export const catVars = (c: Category) => ({ '--c': catColor(c), '--c-ink': `var(--cat-${c}-ink)` }) as CSSProperties;
 export function MethodIcon({ name, className }: { name: string; className?: string }) {
   const Icon = ICONS[name as keyof typeof ICONS] ?? L.Sparkles;
   return <Icon className={className} aria-hidden />;
 }
 export function IconTile({ name, category, className }: { name: string; category: Category; className?: string }) {
   return (
-    <span className={cn('grid size-12 shrink-0 place-items-center rounded-2xl text-white', className)} style={{ background: `color-mix(in oklab, ${catColor(category)} 88%, black)` }}>
-      <MethodIcon name={name} className="size-6" />
+    <span className={cn('tint grid size-11 shrink-0 place-items-center rounded-xl', className)} style={catVars(category)}>
+      <MethodIcon name={name} className="size-[46%]" />
     </span>
   );
 }

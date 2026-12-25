@@ -20,7 +20,7 @@ const related = methods.filter((m) => m.category === method.category && m.id !==
 		<aside aria-labelledby="related-title">
 			<h2 id="related-title" class="font-extrabold">近い方法</h2>
 			<ul class="mt-4 space-y-3">
-				{related.map((m) => <li><a href={`/methods/${m.id}/`} class="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 text-sm font-bold text-ink hover:border-brand"><IconTile name={m.icon} category={m.category} className="size-10 rounded-xl" />{m.name}</a></li>)}
+				{related.map((m) => <li><a href={`/methods/${m.id}/`} class="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-bold text-ink shadow-card transition-colors hover:border-line-strong hover:bg-hover"><IconTile name={m.icon} category={m.category} className="size-9 rounded-lg" />{m.name}</a></li>)}
 			</ul>
 		</aside>
 	</div>

@@ -72,17 +72,21 @@ export function RangeChart({ rows, bands, label, legend }: { rows: RangeRow[]; b
     if (!payload) return <g />;
     const mid = y + h / 2;
     const color = `var(--chart-${payload.series ?? 1})`;
+    const end = `var(--chart-${payload.series ?? 1}-end)`;
     const scale = payload.max > payload.min ? w / (payload.max - payload.min) : 0;
     const id = `fade-${payload.id}`;
     return (
       <g>
-        {w > 0 && <rect x={x} y={mid - 5} width={w} height={10} rx={5} fill={color} opacity={0.32} />}
-        {payload.open && (<>
-          <defs><linearGradient id={id}><stop offset="0" stopColor={color} stopOpacity="0.5" /><stop offset="1" stopColor={color} stopOpacity="0" /></linearGradient></defs>
-          <rect x={x + w} y={mid - 5} width={narrow ? 18 : 34} height={10} fill={`url(#${id})`} />
+        {w > 0 && (<>
+          <defs><linearGradient id={`bar-${payload.id}`}><stop offset="0" stopColor={color} /><stop offset="1" stopColor={end} /></linearGradient></defs>
+          <rect x={x} y={mid - 4} width={w} height={8} rx={4} fill={`url(#bar-${payload.id})`} />
         </>)}
-        {payload.dots.map((d, i) => <circle key={i} cx={x + (d.yen - payload.min) * scale} cy={mid} r={6} fill={color} stroke="var(--app-surface)" strokeWidth={2} />)}
-        <text x={x + w + (payload.open ? (narrow ? 22 : 40) : 12)} y={mid} dy="0.35em" fontSize={12} fontWeight={700} fill="var(--app-ink)">
+        {payload.open && (<>
+          <defs><linearGradient id={id}><stop offset="0" stopColor={w > 0 ? end : color} stopOpacity="0.7" /><stop offset="1" stopColor={end} stopOpacity="0" /></linearGradient></defs>
+          <rect x={x + w} y={mid - 4} width={narrow ? 18 : 34} height={8} fill={`url(#${id})`} />
+        </>)}
+        {payload.dots.map((d, i) => <circle key={i} cx={x + (d.yen - payload.min) * scale} cy={mid} r={narrow ? 3.75 : 5.5} fill="var(--app-surface)" stroke={`color-mix(in srgb, ${end} ${scale ? Math.round(((d.yen - payload.min) / (payload.max - payload.min)) * 100) : 0}%, ${color})`} strokeWidth={narrow ? 2.25 : 3} />)}
+        <text x={x + w + (payload.open ? (narrow ? 22 : 40) : 12)} y={mid} dy="0.35em" fontSize={12.5} fontWeight={700} fill="var(--app-ink)">
           {payload.max > payload.min && !narrow ? `${yen(payload.min)}〜${payload.open ? '' : yen(payload.max)}` : `${yen(payload.max)}${payload.open ? '〜' : ''}`}
         </text>
       </g>
@@ -93,7 +97,7 @@ export function RangeChart({ rows, bands, label, legend }: { rows: RangeRow[]; b
     <div>
       {legend && (
         <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          {legend.map((l, i) => <li key={l} className="flex items-center gap-2"><span className="size-3 rounded-full" style={{ background: `var(--chart-${i + 1})` }} />{l}</li>)}
+          {legend.map((l, i) => <li key={l} className="flex items-center gap-2"><span className="h-2 w-5 rounded-full" style={{ background: `linear-gradient(90deg, var(--chart-${i + 1}), var(--chart-${i + 1}-end))` }} />{l}</li>)}
         </ul>
       )}
       <div ref={ref} role="img" aria-label={label} style={{ height: rows.length * step + 64 }}>
@@ -101,10 +105,10 @@ export function RangeChart({ rows, bands, label, legend }: { rows: RangeRow[]; b
           <BarChart width={width} height={rows.length * step + 64} data={data} layout="vertical" margin={{ top: 26, right: narrow ? 46 : 70, bottom: 4, left: 0 }} accessibilityLayer>
             <CartesianGrid horizontal={false} stroke="var(--chart-grid)" />
             {bands?.map((b, i) => (
-              <ReferenceArea key={b.label} x1={b.from} x2={Math.min(b.to, top)} fill="var(--app-brand)" fillOpacity={i % 2 ? 0.03 : 0.08} ifOverflow="hidden"
-                label={narrow && i === 0 ? undefined : { value: b.label, position: 'insideTop', dy: -24, fontSize: 11, fontWeight: 700, fill: 'var(--app-ink-3)' }} />
+              <ReferenceArea key={b.label} x1={b.from} x2={Math.min(b.to, top)} fill="var(--app-ink)" fillOpacity={i % 2 ? 0.02 : 0.045} ifOverflow="hidden"
+                label={narrow && i === 0 ? undefined : { value: b.label, position: narrow && i === bands.length - 1 ? 'insideTopRight' : 'insideTop', dy: -24, fontSize: 11, fontWeight: 700, fill: 'var(--app-ink-2)' }} />
             ))}
-            <XAxis type="number" domain={[0, top]} ticks={ticks} interval={0} tickFormatter={(v: number) => (v === 0 ? '0' : narrow ? yen(v).replace(/万円$/, '万') : yen(v))} axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: 'var(--app-ink-3)' }} />
+            <XAxis type="number" domain={[0, top]} ticks={ticks} interval={0} tickFormatter={(v: number) => (v === 0 ? '0' : narrow ? yen(v).replace(/万円$/, '万') : yen(v))} axisLine={{ stroke: 'var(--app-line-strong)' }} tickLine={false} tick={{ fontSize: 12, fill: 'var(--app-ink-2)' }} />
             <YAxis type="category" dataKey="id" width={axis} axisLine={false} tickLine={false} interval={0}
               tick={(t: { y: number | string; payload: { value: string } }) => {
                 const lines = wrapName(rows.find((r) => r.id === t.payload.value)!.name, narrow ? 9.5 : 14);
@@ -114,11 +118,11 @@ export function RangeChart({ rows, bands, label, legend }: { rows: RangeRow[]; b
                   </text>
                 );
               }} />
-            <Tooltip cursor={{ fill: 'var(--app-sunken)', opacity: 0.6 }} isAnimationActive={false} content={({ active, payload }) => {
+            <Tooltip cursor={{ fill: 'var(--app-hover)', opacity: 0.7 }} isAnimationActive={false} content={({ active, payload }) => {
               const r = active ? (payload?.[0]?.payload as RangeRow | undefined) : undefined;
               if (!r) return null;
               return (
-                <div className="max-w-72 rounded-xl border border-line bg-surface p-4 text-sm shadow-lift">
+                <div className="max-w-72 rounded-xl border border-line-strong bg-surface p-4 text-sm shadow-lift">
                   <p className="font-bold text-ink">{r.name}</p>
                   <ul className="mt-2 space-y-1">{r.dots.slice(0, 6).map((d, i) => <li key={i} className="flex justify-between gap-5"><span>{d.label}</span><b className="num text-ink">{yen(d.yen)}</b></li>)}</ul>
                   {r.note && <p className="mt-2 text-xs text-ink-3">{r.note}</p>}

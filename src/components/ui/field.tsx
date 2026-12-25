@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-const base = 'h-11 w-full rounded-xl border border-line bg-surface text-sm text-ink transition-colors hover:border-brand';
+const base = 'h-11 w-full rounded-lg border border-line bg-surface text-sm dark:bg-hover text-ink transition-colors hover:border-line-strong';
 export const Input = ({ className, ...p }: ComponentProps<'input'>) => <input className={cn(base, 'px-4 placeholder:text-ink-3', className)} {...p} />;
 
 export function Select({ label, className, children, ...p }: ComponentProps<'select'> & { label: string }) {
@@ -27,8 +27,8 @@ export function SliderField({ label, hint, value, min, max, step, display, onCha
         <output className="num text-lg font-semibold text-ink">{display}</output>
       </div>
       <S.Root className="relative mt-1 flex h-9 touch-none items-center select-none" value={[value]} min={min} max={max} step={step} onValueChange={([v]) => onChange(v!)}>
-        <S.Track className="relative h-2 grow rounded-full bg-sunken"><S.Range className="absolute h-full rounded-full bg-brand" /></S.Track>
-        <S.Thumb aria-labelledby={id} aria-valuetext={display} className="block size-6 cursor-grab rounded-full border-[3px] border-brand bg-surface shadow-card active:cursor-grabbing" />
+        <S.Track className="relative h-1.5 grow rounded-full bg-track"><S.Range className="absolute h-full rounded-full grad" /></S.Track>
+        <S.Thumb aria-labelledby={id} aria-valuetext={display} className="block size-5 cursor-grab rounded-full border-[3px] border-brand bg-white shadow-lift transition-shadow hover:ring-4 hover:ring-brand/20 active:cursor-grabbing" />
       </S.Root>
       {hint && <p className="text-xs text-ink-3">{hint}</p>}
     </div>

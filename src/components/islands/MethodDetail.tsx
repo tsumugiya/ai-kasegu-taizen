@@ -12,12 +12,12 @@ export function PriceRow({ label, price, fx, large }: { label: string; price: Pr
   return (
     <div className="flex items-baseline gap-3">
       <span className="w-9 shrink-0 text-xs font-bold text-ink-3">{label}</span>
-      <div className="min-w-0">
-        <span className={price ? `num font-semibold text-ink ${large ? 'text-2xl' : 'text-lg'}` : 'text-sm font-bold text-ink-3'}>
-          {price && price.unit !== 'rate' && <span className="mr-1 text-xs font-bold text-ink-3">{unitLabel(price.unit)}</span>}
+      <div className="min-w-0 flex-1">
+        <span className={price ? `num font-semibold tracking-tight text-ink ${large ? 'text-[1.75rem] leading-snug' : 'text-[1.375rem] leading-snug'}` : 'text-sm font-bold text-ink-3'}>
+          {price && price.unit !== 'rate' && <span className="mr-1.5 text-xs font-bold tracking-normal text-ink-2">{unitLabel(price.unit)}</span>}
           {priceText(price)}
         </span>
-        {jpy && <span className="num ml-2 inline-block text-xs text-ink-3">{jpy}</span>}
+        {jpy && <span className="num block text-xs text-ink-3">{jpy}</span>}
       </div>
     </div>
   );
@@ -29,7 +29,7 @@ export function MethodDetail({ method: m, fx, standalone }: { method: Method; fx
     <div className="space-y-7">
       <div>
         <div className="flex items-start gap-4">
-          <IconTile name={m.icon} category={m.category} className="size-14" />
+          <IconTile name={m.icon} category={m.category} className="size-13" />
           <div>
             <p className="text-xs font-bold text-ink-3"><span className="num">No.{String(m.no).padStart(2, '0')}</span>　{CATEGORY[m.category].label}</p>
             {standalone ? <h1 id="_top" className="jp-break mt-0.5 text-2xl font-extrabold md:text-3xl">{m.name}</h1> : <h2 className="jp-break mt-0.5 text-xl font-extrabold">{m.name}</h2>}
@@ -38,7 +38,7 @@ export function MethodDetail({ method: m, fx, standalone }: { method: Method; fx
         <p className="mt-4 text-ink">{m.summary}</p>
       </div>
 
-      <section className="space-y-3 rounded-2xl bg-sunken p-5" aria-label="収益の目安">
+      <section className="space-y-3 edge overflow-hidden rounded-xl border border-line bg-sunken p-5" aria-label="収益の目安">
         <PriceRow label="日本" price={m.price.jp} fx={fx} large />
         {m.price.jp?.note && <p className="pl-12 text-sm">{m.price.jp.note}</p>}
         <PriceRow label="海外" price={m.price.global} fx={fx} large />
@@ -56,7 +56,7 @@ export function MethodDetail({ method: m, fx, standalone }: { method: Method; fx
         <h3 className="text-sm font-bold">始めやすさ<span className="ml-2 text-xs font-normal text-ink-3">編集部の推定</span></h3>
         <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4">
           <Meter label="難易度" value={e.difficulty} text={DIFFICULTY[e.difficulty]!} />
-          <Meter label="混み具合" value={e.saturation} text={SATURATION[e.saturation]!} tone="sun" />
+          <Meter label="混み具合" value={e.saturation} text={SATURATION[e.saturation]!} />
           <p className="text-sm"><span className="block text-xs text-ink-3">初期費用</span><b className="text-ink">{START_COST[e.start_cost]}</b></p>
           <p className="text-sm"><span className="block text-xs text-ink-3">初収益まで</span><b className="text-ink">{e.first_revenue}</b></p>
         </div>
@@ -64,7 +64,7 @@ export function MethodDetail({ method: m, fx, standalone }: { method: Method; fx
 
       <section>
         <h3 className="text-sm font-bold">気をつけること</h3>
-        <ul className="mt-2 space-y-2 text-sm">{m.risks.map((r) => <li key={r} className="flex gap-2"><TriangleAlert className="mt-1 size-4 text-[#d98200]" aria-hidden />{r}</li>)}</ul>
+        <ul className="mt-2 space-y-2 text-sm">{m.risks.map((r) => <li key={r} className="flex gap-2"><TriangleAlert className="mt-1 size-4 text-warn" aria-hidden />{r}</li>)}</ul>
       </section>
 
       <div className="flex flex-wrap gap-3">

@@ -6,7 +6,7 @@ const { title, description, heading, lead } = Astro.props;
 <StarlightPage frontmatter={{ title, description, template: 'splash', app: true, editUrl: false, tableOfContents: false, prev: false, next: false }}>
 	{heading && (
 		<header class="wrap pt-10 pb-8 md:pt-16 md:pb-10">
-			<h1 id="_top" class="jp-break max-w-4xl text-[2rem] font-extrabold tracking-tight md:text-5xl">{heading}</h1>
+			<h1 id="_top" class="jp-break max-w-4xl text-[2rem] font-extrabold tracking-[-0.03em] md:text-5xl">{heading}</h1>
 			{lead && <p class="mt-4 max-w-2xl md:text-lg">{lead}</p>}
 		</header>
 	)}
