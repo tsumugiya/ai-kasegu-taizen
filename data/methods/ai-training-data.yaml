@@ -1,0 +1,41 @@
+id: ai-training-data
+no: 38
+name: AIの学習データ作成・評価の請負
+category: emerging
+icon: list-checks
+summary: 専門知識を使って、AIの回答を評価・修正する仕事を受ける。
+how_it_earns: 時給または作業ごとの報酬。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: hour
+    min: 80
+    max: null
+    note: 2026年11月の募集に出た掲載時給の中央値。実収入ではない
+reality: 時給は高く見えるが、仕事量は約束されない。
+margin_note: 道具代は小さい
+estimates:
+  difficulty: 1
+  saturation: 3
+  first_revenue: 数週間
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - beginner
+    - business
+    - developer
+regions:
+  - us
+evidence: secondary
+suited_for: 専門資格や専門知識がある人
+risks:
+  - 仕事が急に途切れることがある
+  - 守秘義務と本業の規定を確認する
+playbook: null
+sources:
+  - title: aitrainer.work 時給指標
+    url: https://aitrainer.work/pay-index/2026-12
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

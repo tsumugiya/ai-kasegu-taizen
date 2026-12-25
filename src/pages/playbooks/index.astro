@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import AppPage from '@/components/AppPage.astro';
+import PlaybookShelf, { type ShelfItem } from '@/components/islands/PlaybookShelf';
+import { methods } from '@/lib/data';
+const docs = (await getCollection('docs', (d) => Boolean(d.data.playbook))).sort((a, b) => (a.data.sidebar.order ?? 99) - (b.data.sidebar.order ?? 99));
+const items: ShelfItem[] = docs.map((d) => {
+	const p = d.data.playbook!;
+	const m = methods.find((x) => x.id === p.method);
+	if (!m) throw new Error(`${d.id}: playbook.method「${p.method}」が data/methods にありません`);
+	return { slug: d.id.split('/').pop()!, title: d.data.title, description: d.data.description ?? '', icon: p.icon, category: m.category, duration: p.duration, budget: p.budget, ids: p.steps.flatMap((s) => s.items.map((i) => i.id)) };
+});
+---
+<AppPage title="実践手順書" description="AI導入伴走、業務自動化、MVP開発などの始め方を、チェックリストつきでまとめました。" heading="今日の一歩から始める手順書" lead="チェックを付けた進み具合は、このブラウザに保存されます。登録は要りません。">
+	<div class="wrap"><PlaybookShelf client:load items={items} /></div>
+</AppPage>

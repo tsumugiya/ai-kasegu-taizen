@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers の静的アセット配信だけを使う設定です（サーバー処理はありません）。
+  // 本番への反映は、管理者がゾーンの所属アカウントを確認したあとに行います。
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "ai-taizen",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // 独自ドメインで公開するときは、上の "}" の後ろに "," を足して次の行を有効にします。
+  // tsumugiya-it.com のゾーンが、デプロイ先と同じ Cloudflare アカウントにあることが条件です。
+  // "routes": [{ "pattern": "ai-taizen.tsumugiya-it.com", "custom_domain": true }]
+}

@@ -1,0 +1,51 @@
+id: chat-operations
+no: 8
+name: LINE・WhatsAppなど会話窓口の運用代行
+category: client-work
+icon: message-circle
+summary: 会話アプリの自動応答を作り、配信と改善を続けて引き受ける。
+how_it_earns: 月額の運用費。メッセージの通数料は別。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 4000
+    max: 50000
+    note: Dify×LINE連携のスキル出品の例
+  global:
+    currency: INR
+    unit: month
+    min: 25000
+    max: 100000
+    note: インドの公開価格
+reality: 国内のスキル出品は安値が目立つ。配信の企画まで持つと月額にしやすい。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 2
+  saturation: 3
+  first_revenue: 約1か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - beginner
+    - business
+regions:
+  - jp
+  - in
+evidence: official
+suited_for: 販促運用ができる人
+risks:
+  - 通数料の負担者を契約に書く
+  - 誤った案内をしたときの訂正手順を決める
+playbook: null
+sources:
+  - title: Edesy WhatsApp運用代行
+    url: https://edesy.in/services/managed-whatsapp-automation
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: ココナラ Dify構築代行の出品
+    url: https://coconala.com/services/3855990
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

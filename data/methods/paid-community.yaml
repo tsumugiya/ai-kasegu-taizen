@@ -1,0 +1,41 @@
+id: paid-community
+no: 17
+name: 有料コミュニティ
+category: advisory
+icon: users
+summary: AI活用を学ぶ人が集まる場を作り、会費で運営する。
+how_it_earns: 月額の会費。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: month
+    min: 129
+    max: 184
+    note: 一覧記事に載った例。会費の中央値$72は検索要約
+reality: 発信を続けて信頼を積む仕事。会員が増えるまで収入は小さい。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 4
+  first_revenue: 3〜6か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - beginner
+    - business
+    - developer
+regions:
+  - us
+evidence: secondary
+suited_for: 発信を続けられる人
+risks:
+  - 会員の成果を保証する宣伝をしない
+  - 運営者の時間が切れると退会が増える
+playbook: null
+sources:
+  - title: Skool価格一覧
+    url: https://aifunnelinsider.com/skool-community-price-index/
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

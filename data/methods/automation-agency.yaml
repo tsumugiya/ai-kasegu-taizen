@@ -1,0 +1,71 @@
+id: automation-agency
+no: 1
+name: 業務自動化の受託
+category: client-work
+icon: workflow
+summary: n8n・Dify・Makeなどで、会社の手作業を1業務ずつ自動化して納品する。
+how_it_earns: 構築費（1本ごとの固定価格）と、監視・修正の月額で受け取る。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 132000
+    max: 600000
+    note: n8nの新規1本13.2万円（税込）、1業務の自動化は約30万円、自動化開発60万円〜の公開例
+  global:
+    currency: USD
+    unit: project
+    min: 300
+    max: 25000
+    note: 別に月$250〜8,000の運用費
+reality: 海外の自己申告では「週末で組める$2,500の案件」から始めて1年で約$75K。監査はされていない。
+margin_note: 不明（公開データなし）。API代・サーバー代を別請求にする会社が多い
+estimates:
+  difficulty: 3
+  saturation: 3
+  first_revenue: 1〜3か月
+  start_cost: under50k
+  weekly_hours_min: 10
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 業務の聞き取りが得意な人
+risks:
+  - ツールの更新で動かなくなる。保守の範囲を契約で決める
+  - スキル出品の低価格帯とは提供範囲で差をつける
+playbook: automation-agency
+sources:
+  - title: AUTOMATION NOTE n8n導入
+    url: https://automation-note.com/services/n8n-implementation/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Fyve AI顧問サービス
+    url: https://fyve.co.jp/ai-advisor/services
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: DeC 料金プラン
+    url: https://www.dec-ai.com/plans
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Economy AI Agency Pricing
+    url: https://economyaiagency.com/pricing.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Automaton Agency
+    url: https://automatonagency.com/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: "Reddit: 自動化の販売で$75K"
+    url: https://www.reddit.com/r/AI_Agents/comments/1u5dpkd/i_made_75k_selling_ai_automations_to_clients/
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

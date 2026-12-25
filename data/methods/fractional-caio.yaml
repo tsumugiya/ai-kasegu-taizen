@@ -1,0 +1,65 @@
+id: fractional-caio
+no: 12
+name: 兼任AI責任者（Fractional CAIO）
+category: advisory
+icon: briefcase
+summary: 複数の会社で、AIの方針と投資判断を担う非常勤の責任者になる。
+how_it_earns: 関与する時間に応じた月額。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 400000
+    max: 1200000
+    note: 国内は常駐・推進室型の公開例が近い（調査での見立て）
+  global:
+    currency: USD
+    unit: month
+    min: 1900
+    max: 30000
+reality: 公開価格の開きは約16倍。肩書きよりも責任範囲で値段が決まる。
+margin_note: 道具代は小さい。時間が上限になる
+estimates:
+  difficulty: 5
+  saturation: 1
+  first_revenue: 3か月〜
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 経営層と話せる実務経験者
+risks:
+  - 判断の責任範囲を契約で明確にする
+  - 持てる社数に上限がある
+playbook: null
+sources:
+  - title: Paul Okhrem Pricing
+    url: https://paul-okhrem.com/pricing.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Kriv AI（AWS Marketplace）
+    url: https://aws.amazon.com/marketplace/pp/prodview-i2yppfdgqkzp2
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: NEU Media Group
+    url: https://www.neumediagroup.com/ai-consulting-cost
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AIworker AI伴走
+    url: https://ai-worker.net/ai-banso/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AIgear AI顧問の料金解説
+    url: https://www.aigear.jp/blog/ai-komon-ryokin-soba.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

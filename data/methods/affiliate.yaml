@@ -1,0 +1,51 @@
+id: affiliate
+no: 39
+name: AIツールの紹介料
+category: emerging
+icon: link
+summary: 使っているAIツールを紹介し、契約に応じた紹介料を受け取る。
+how_it_earns: 成果報酬。期間と率はサービスごとに違う。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 10000
+    max: null
+    note: 月1万円〜の観察。大きな額は自称が多い
+  global:
+    currency: USD
+    unit: rate
+    min: 22
+    max: null
+    note: "紹介料率の例: 最大22%・12か月間"
+reality: 読者がいる人の追加収入。読者がいない状態からの近道ではない。
+margin_note: 原価は小さい。発信の時間が主な費用
+estimates:
+  difficulty: 2
+  saturation: 5
+  first_revenue: 集客があれば1〜3か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - beginner
+    - business
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 発信の読者がいる人
+risks:
+  - 広告・紹介であることを明記する（ステマ規制）
+  - 使っていないものを勧めない
+playbook: null
+sources:
+  - title: ElevenLabs Affiliates
+    url: https://elevenlabs.io/affiliates
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 複数の副収入の内訳（X投稿）
+    url: https://x.com/Morin1066093/status/2131956373114233136
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

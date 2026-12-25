@@ -1,0 +1,65 @@
+id: micro-saas
+no: 27
+name: 小さなSaaS・ニッチツール
+category: product
+icon: box
+summary: 1つの困りごとを解く小さなツールを作り、月額で提供する。
+how_it_earns: 月額課金。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 230000
+    max: 370000
+    note: 他人の公開値を紹介した投稿にある例
+  global:
+    currency: USD
+    unit: month
+    min: 263
+    max: 76000
+    note: TrustMRR掲載と自己申告の幅。当たった例に偏る
+reality: TrustMRR約1万件の分析では、AI分野で月$1,000以上は11.5%。全体の中央値は$0。
+margin_note: 掲載例で40%。例であって平均ではない
+estimates:
+  difficulty: 3
+  saturation: 5
+  first_revenue: 1〜6か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - developer
+regions:
+  - jp
+  - us
+evidence: secondary
+suited_for: 集客まで自分でできる人
+risks:
+  - 作る前に、払う人を5人見つける
+  - 外部AIの値上げや仕様変更に左右される
+playbook: micro-saas
+sources:
+  - title: TrustMRR約1万件の分析記事
+    url: https://crawlora.net/blog/trustmrr-state-of-indie-saas-2026
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Sorankの売上報告（X投稿）
+    url: https://x.com/thibaultbessonm/status/2105326718923977134
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: "TrustMRR掲載: VisualNoteAI（X投稿）"
+    url: https://x.com/trust_mrr/status/2103907595081953599
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: "TrustMRR掲載: Composer.AI（X投稿）"
+    url: https://x.com/trust_mrr/status/2098256611265716247
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: SaaS事例の紹介（X投稿）
+    url: https://x.com/shiro_kasegu/status/2131946423902253198
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

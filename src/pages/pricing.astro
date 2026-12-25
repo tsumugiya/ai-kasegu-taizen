@@ -1,0 +1,12 @@
+---
+import AppPage from '@/components/AppPage.astro';
+import PricingBoard from '@/components/islands/PricingBoard';
+import { fx } from '@/lib/data';
+import { chartData } from '@/lib/rows';
+---
+<AppPage title="AIの仕事の相場" description="国内のAI顧問、海外の自動化代行、募集サイトの価格を、出典つきのグラフで比べます。" heading="AIの仕事、いくらで売られている？" lead="公開されている料金表と募集の価格を集めました。提示されている価格で、実際に成約した金額ではありません。">
+	<div class="wrap">
+		<PricingBoard client:load data={chartData()} />
+		<p class="mt-8 text-sm text-ink-3">海外の価格は {fx.date} のレートで円に換算しました（1ドル={fx.rates.USD}円、1ポンド={fx.rates.GBP}円、1ユーロ={fx.rates.EUR}円、1元={fx.rates.CNY}円、1ルピー={fx.rates.INR}円、1豪ドル={fx.rates.AUD}円）。価格の確認日も同じ日です。各社との提携や、推奨の意味はありません。</p>
+	</div>
+</AppPage>

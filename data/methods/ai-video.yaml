@@ -1,0 +1,66 @@
+id: ai-video
+no: 34
+name: AI動画・短劇の制作と配信
+category: content
+icon: clapperboard
+summary: AIで動画や短いドラマを作り、受託か配信で収益を得る。
+how_it_earns: 制作の受託費、広告収益、配信の分配。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 33000
+    max: 336000
+    note: 広告収益の自己申告1件（8月3.3万円、10月33.6万円、11月15.4万円）
+  global:
+    currency: CNY
+    unit: minute
+    min: 1000
+    max: null
+    note: 中国の制作原価の目安（1分あたり）
+reality: 再生1億回を超えたのは新作の0.47%（中国・2026年上半期の集計）。収益化の停止報告もある。
+margin_note: 制作費は下がったが、中国では集客費が総費用の約70%という整理もある
+estimates:
+  difficulty: 4
+  saturation: 5
+  first_revenue: 1〜3か月
+  start_cost: under50k
+  weekly_hours_min: 20
+  experience:
+    - beginner
+    - business
+regions:
+  - jp
+  - cn
+evidence: self_reported
+suited_for: 物語と販促に投資できる人
+risks:
+  - 配信先の規約変更で収益が止まることがある
+  - 人物の顔・声・作品の権利を確認する
+playbook: null
+sources:
+  - title: AI動画の広告収益の推移（X投稿）
+    url: https://x.com/eto_risa/status/2128460085815054733
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AI動画の収益化停止の報告（X投稿）
+    url: https://x.com/rima_rima_ai/status/2133350969727668693
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 新浪財経 AI短劇の制作原価
+    url: https://finance.sina.com.cn/wm/2026-03-13/doc-inhqvxrm4033819.shtml
+    evidence: press
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 人人都是产品经理 AI短劇の統計
+    url: https://www.woshipm.com/ai/6473856.html
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 掘金 AI漫画短劇の費用整理
+    url: https://juejin.cn/post/7721000411993735211
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

@@ -1,0 +1,412 @@
+- id: dec
+  provider: DeC（AI部長）
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: なし
+  initial_cost: 0円
+  plans:
+    - name: ライト
+      min: 50000
+      max: 50000
+      hours: 10
+    - name: スタンダード
+      min: 100000
+      max: 100000
+      hours: 20
+    - name: プレミアム
+      min: 150000
+      max: 150000
+      hours: 30
+  note: 時間は対応上限。新しい仕組みづくりとAI利用料は別。
+  sources:
+    - title: DeC（AI部長）
+      url: https://www.dec-ai.com/plans
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: oshijob
+  provider: オシジョブ
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: 2か月目から3か月ごと
+  initial_cost: null
+  plans:
+    - name: 顧問・研修 小
+      min: 30000
+      max: 30000
+      hours: 4
+    - name: 顧問・研修 中
+      min: 60000
+      max: 60000
+      hours: 8
+    - name: 顧問・研修 大
+      min: 100000
+      max: 100000
+      hours: 15
+    - name: コンサル 小
+      min: 50000
+      max: 50000
+      hours: 4
+    - name: コンサル 中
+      min: 100000
+      max: 100000
+      hours: 8
+    - name: コンサル 大
+      min: 200000
+      max: 200000
+      hours: 15
+  note: コンサルは仕組みづくりと手順書まで含む。
+  sources:
+    - title: オシジョブ
+      url: https://oshi-job.com/corporate/news/ai-packages-launch
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: digitalboy
+  provider: デジタルボーイ
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: プラン1
+      min: 35000
+      max: 35000
+    - name: プラン2
+      min: 65000
+      max: 65000
+    - name: プラン3
+      min: 120000
+      max: 120000
+    - name: プラン4
+      min: 200000
+      max: 200000
+  note: 実装への同席は月12万円のプランから。
+  sources:
+    - title: デジタルボーイ
+      url: https://bigdata-analytics.jp/lp/pricing/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: fyve-sme
+  provider: Fyve（中小向け）
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: exempt
+  min_term: 月単位
+  initial_cost: null
+  plans:
+    - name: 梅
+      min: 35000
+      max: 35000
+    - name: 竹
+      min: 70000
+      max: 70000
+    - name: 松
+      min: 120000
+      max: 120000
+  note: 棚卸し・基盤づくり・1業務の導入の後に月額へ進む流れ。
+  sources:
+    - title: Fyve（中小向け）
+      url: https://fyve.co.jp/ai-advisor/services
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: fyve-claude
+  provider: Fyve（Claude Code）
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: exempt
+  min_term: 6か月
+  initial_cost: null
+  plans:
+    - name: ライト
+      min: 50000
+      max: 50000
+      hours: 2
+    - name: スタンダード
+      min: 200000
+      max: 200000
+      hours: 10
+    - name: プレミアム
+      min: 400000
+      max: 400000
+      hours: 20
+  note: 仕組みづくりは別に20万円から。
+  sources:
+    - title: Fyve（Claude Code）
+      url: https://fyve.co.jp/claude-code/services
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: ipy
+  provider: iPY.inc
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: included
+  min_term: なし
+  initial_cost: なし
+  plans:
+    - name: 相談
+      min: 55000
+      max: 55000
+    - name: 月2回
+      min: 99000
+      max: null
+    - name: 月4回
+      min: 165000
+      max: 165000
+  note: 上位プランはツール開発も含む。
+  sources:
+    - title: iPY.inc
+      url: https://ipy.jigyou.co.jp/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cesup
+  provider: CES UP
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 顧問
+      min: 50000
+      max: null
+    - name: コンサル
+      min: 150000
+      max: null
+  note: テキスト相談は無制限。開発は別見積。
+  sources:
+    - title: CES UP
+      url: https://ces-up.co.jp/ai/advisor/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: boostx
+  provider: BoostX
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: included
+  min_term: 3か月
+  initial_cost: 0円
+  plans:
+    - name: 下位
+      min: 110000
+      max: 110000
+    - name: 中位
+      min: 220000
+      max: 220000
+    - name: 上位
+      min: 330000
+      max: 330000
+  note: 月1〜3枠の小規模構築を含む。AIツール利用料は別。
+  sources:
+    - title: BoostX
+      url: https://boostx-inc.com/ai-advisor/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: willagent
+  provider: AiWiLL（WiLLAGENT）
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 使い放題
+      min: 150000
+      max: 150000
+  note: 研修・導入設計・業務ツール連携・月1回の訪問。
+  sources:
+    - title: AiWiLL（WiLLAGENT）
+      url: https://aiandwill.com/lp/willagent-ai-advisor/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: curio
+  provider: Curio
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: included
+  min_term: 3か月
+  initial_cost: null
+  plans:
+    - name: ライト
+      min: 150000
+      max: 150000
+    - name: ベーシック
+      min: 500000
+      max: 500000
+  note: ライトは設定を顧客側が行う。ベーシックは実装込み。
+  sources:
+    - title: Curio
+      url: https://www.curioinc.jp/ai-support/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: uravation
+  provider: Uravation
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: 3か月
+  initial_cost: null
+  plans:
+    - name: 顧問
+      min: 150000
+      max: null
+  note: 定例とチャット。
+  sources:
+    - title: Uravation
+      url: https://uravation.com/services/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: aiworker
+  provider: AIworker
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: 6か月
+  initial_cost: null
+  plans:
+    - name: 梅
+      min: 200000
+      max: 200000
+    - name: 竹
+      min: 450000
+      max: 450000
+    - name: 松
+      min: 950000
+      max: 950000
+  note: 実装は月1件／2〜3件／3〜5件。松は毎週4時間の常駐。
+  sources:
+    - title: AIworker
+      url: https://ai-worker.net/ai-banso/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: egt
+  provider: E.G.T
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: included
+  min_term: 3か月から
+  initial_cost: null
+  plans:
+    - name: 伴走
+      min: 220000
+      max: null
+  note: 1業務への組み込み。助成金の対象外と明記。
+  sources:
+    - title: E.G.T
+      url: https://egt-group.jp/ai-consulting/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: dplabo
+  provider: デザインパターンラボ
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: 6か月
+  initial_cost: null
+  plans:
+    - name: 月30時間
+      min: 350000
+      max: 350000
+      hours: 30
+    - name: 月70時間
+      min: 650000
+      max: 650000
+      hours: 70
+  note: IT保守とLLMアプリ開発まで含む。大型開発は別。
+  sources:
+    - title: デザインパターンラボ
+      url: https://dplabo.com/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: aigear
+  provider: AIgear
+  market: jp
+  segment: advisory
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: 3〜6か月
+  initial_cost: null
+  plans:
+    - name: 約15時間
+      min: 300000
+      max: 300000
+      hours: 15
+    - name: 30〜40時間
+      min: 600000
+      max: 600000
+      hours: 35
+    - name: 約80時間
+      min: 1200000
+      max: 1200000
+      hours: 80
+  note: 営業の実務寄り。
+  sources:
+    - title: AIgear
+      url: https://www.aigear.jp/blog/ai-komon-ryokin-soba.html
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: honshitsu
+  provider: 株式会社本質（AI事務）
+  market: jp
+  segment: back-office
+  currency: JPY
+  unit: month
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 事務員1人分が目安
+      min: 100000
+      max: 100000
+  note: 月給20万円の事務員1人分の事務を目安にした価格。リモートで完結する事務が対象で、量は事前の棚卸しで決まる。2026-12-25の自社発表。
+  sources:
+    - title: 株式会社本質（AI事務）
+      url: https://prtimes.com/main/html/rd/p/000000004.000181263.html
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25

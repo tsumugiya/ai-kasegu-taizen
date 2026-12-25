@@ -1,0 +1,109 @@
+- id: okhrem
+  provider: Paul Okhrem
+  market: us
+  segment: caio
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 兼任AI責任者
+      min: 30000
+      max: 30000
+  note: 最低6か月。別に$1,000/時（最低80時間）。
+  sources:
+    - title: Paul Okhrem
+      url: https://paul-okhrem.com/pricing.html
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: kriv
+  provider: Kriv AI
+  market: us
+  segment: caio
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月10時間
+      min: 8000
+      max: 8000
+      hours: 10
+    - name: 月20時間
+      min: 14000
+      max: 14000
+      hours: 20
+    - name: 月40時間
+      min: 25000
+      max: 25000
+      hours: 40
+  note: 規制業界向け。CTO兼任。
+  sources:
+    - title: Kriv AI
+      url: https://aws.amazon.com/marketplace/pp/prodview-i2yppfdgqkzp2
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: neu-caio
+  provider: NEU Media Group
+  market: us
+  segment: caio
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 兼任AI責任者
+      min: 1900
+      max: 4900
+  note: 関与の深さで変わる。
+  sources:
+    - title: NEU Media Group
+      url: https://www.neumediagroup.com/ai-consulting-cost
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: co1771-caio
+  provider: 1771 Co
+  market: us
+  segment: caio
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 1995
+      max: 1995
+  note: 顧問の月額。
+  sources:
+    - title: 1771 Co
+      url: https://1771.co/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: go-fractional
+  provider: Go Fractional（統計）
+  market: us
+  segment: caio
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 週14時間換算
+      min: 8400
+      max: 14000
+  note: 全職種の典型的な稼働で換算した値。候補者プロフィールの時給がもと。
+  sources:
+    - title: Go Fractional（統計）
+      url: https://www.gofractional.com/insights/rates/chief-ai-officer
+      evidence: secondary
+      body_checked: true
+      checked_at: 2026-12-25

@@ -1,0 +1,222 @@
+- id: glx-2105326718923977134
+  title: AI SEOツールの月次売上 $29K
+  note: 月$99。年初来$130Kという本人の報告。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-09-30
+  url: https://x.com/thibaultbessonm/status/2105326718923977134
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 10353
+    like_rate: 0.54
+    bookmark_rate: 0.29
+  monthly_revenue:
+    amount: 29000
+    currency: USD
+- id: glx-2079631496676245834
+  title: AI動画サービスの月次売上 約$65K
+  note: 掲載サイト側は直近30日で約$53Kという情報もあり、差がある。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-07-21
+  url: https://x.com/priymrj/status/2079631496676245834
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 18078
+    like_rate: 1.44
+    bookmark_rate: 0.4
+  monthly_revenue:
+    amount: 65000
+    currency: USD
+- id: glx-2084222747782385986
+  title: 30日で$20K、利益率65%の新規事業の紹介
+  note: TrustMRR掲載の事業を紹介したもの。
+  kind: payment_linked
+  evidence: secondary
+  region: global
+  channel: x
+  posted_at: 2026-08-03
+  url: https://x.com/marclou/status/2084222747782385986
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 170855
+    like_rate: 0.49
+    bookmark_rate: 0.44
+- id: glx-2098256611265716247
+  title: Composer.AI 月次売上 $76K
+  note: 累計$2.1M、利益率40%、契約5.7千件。直近30日は4%減。
+  kind: payment_linked
+  evidence: secondary
+  region: global
+  channel: x
+  posted_at: 2026-09-11
+  url: https://x.com/trust_mrr/status/2098256611265716247
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 290
+    like_rate: 0.34
+    bookmark_rate: 0
+  monthly_revenue:
+    amount: 76000
+    currency: USD
+- id: glx-2091571297079939296
+  title: Boxer AI 月次売上 $8.6K
+  note: 契約677件。
+  kind: payment_linked
+  evidence: secondary
+  region: global
+  channel: x
+  posted_at: 2026-08-23
+  url: https://x.com/trust_mrr/status/2091571297079939296
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 264
+    like_rate: 0
+    bookmark_rate: 0
+  monthly_revenue:
+    amount: 8600
+    currency: USD
+- id: glx-2105134429538750737
+  title: Wesam AI 月次売上 $4.5K
+  note: 契約はわずか2件。伸び率だけを見ると誤解しやすい。
+  kind: payment_linked
+  evidence: secondary
+  region: global
+  channel: x
+  posted_at: 2026-09-30
+  url: https://x.com/trust_mrr/status/2105134429538750737
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 299
+    like_rate: 1
+    bookmark_rate: 0
+  monthly_revenue:
+    amount: 4500
+    currency: USD
+- id: glx-2103907595081953599
+  title: VisualNoteAI 月次売上 $263
+  note: 契約22件。小さな例も載せておく。
+  kind: payment_linked
+  evidence: secondary
+  region: global
+  channel: x
+  posted_at: 2026-09-26
+  url: https://x.com/trust_mrr/status/2103907595081953599
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 601
+    like_rate: 0.17
+    bookmark_rate: 0
+  monthly_revenue:
+    amount: 263
+    currency: USD
+- id: glx-2125714016131498379
+  title: AIエージェントRakazo 月次売上 $5K超
+  note: ホスト版は月$15から。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-11-25
+  url: https://x.com/elie2222/status/2125714016131498379
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 5665
+    like_rate: 2.77
+    bookmark_rate: 0.28
+  monthly_revenue:
+    amount: 5000
+    currency: USD
+- id: glx-2038252751227162675
+  title: Mirr 月次売上 $12K
+  note: その後5か月停滞したという別記事がある。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-03-29
+  url: https://x.com/koreansaas/status/2038252751227162675
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 120
+    like_rate: 0.83
+    bookmark_rate: 0
+  monthly_revenue:
+    amount: 12000
+    currency: USD
+- id: glx-2062301065312407891
+  title: 1人代理店で月次売上 $40Kという記事
+  note: 道具代は月$300未満という本人の説明。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-06-03
+  url: https://x.com/DeRonin_/status/2062301065312407891
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 261765
+    like_rate: 0.45
+    bookmark_rate: 1.21
+  monthly_revenue:
+    amount: 40000
+    currency: USD
+- id: glx-2132524770541412735
+  title: コミュニティ会員の受注額の幅
+  note: 診断$750〜8K、構築$9K〜30K、保守は月$400〜1.5K、顧問は月$1,200〜5K。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-12-14
+  url: https://x.com/AiInnerCircle/status/2132524770541412735
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 580717
+    like_rate: 0.53
+    bookmark_rate: 1.37
+- id: glx-2101026188844302617
+  title: 年$500Kの代理店を作る計画の記事
+  note: 実績ではなく計画。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-09-18
+  url: https://x.com/lukepierceops/status/2101026188844302617
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 512383
+    like_rate: 0.15
+    bookmark_rate: 0.61
+- id: glx-2117432155429015820
+  title: 収益確認済みAI事業44件の中央値は月$24K
+  note: 本人の集計。母集団の選び方で結果が変わる。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: x
+  posted_at: 2026-11-03
+  url: https://x.com/cydelmg/status/2117432155429015820
+  body_checked: true
+  checked_at: 2026-12-25
+  metrics:
+    views: 9083
+    like_rate: 0.18
+    bookmark_rate: 0.08

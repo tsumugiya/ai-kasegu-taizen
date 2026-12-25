@@ -1,0 +1,29 @@
+id: browser-extension
+no: 32
+name: ブラウザ拡張
+category: product
+icon: blocks
+summary: 普段使うサイトに、小さな便利機能を足す拡張を作る。
+how_it_earns: 月額または買い切り。
+price:
+  jp: null
+  global: null
+reality: 5桁ドルの月次売上という例はあるが、検索結果の要約でしか確認できていない。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 3
+  first_revenue: 3か月〜
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - developer
+regions:
+  - us
+evidence: estimate
+suited_for: 小さく作って改善する人
+risks:
+  - 必要以上の権限を求めない
+  - 対象サイトの変更で動かなくなる
+playbook: null
+sources: []

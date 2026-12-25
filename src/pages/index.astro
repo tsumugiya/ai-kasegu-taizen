@@ -1,0 +1,75 @@
+---
+import { ArrowRight, Calculator, ChartColumnBig, Map as MapIcon } from 'lucide-react';
+import AppPage from '@/components/AppPage.astro';
+import Explorer from '@/components/islands/Explorer';
+import HeroDeck, { type DeckCard } from '@/components/islands/HeroDeck';
+import { EvidenceBadge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { caseCount, fx, methods, officialProviderCount, regionCount } from '@/lib/data';
+import { priceText, unitLabel } from '@/lib/format';
+import { EVIDENCE, EVIDENCE_KEYS } from '@/lib/labels';
+import { REPO_URL } from '@/config/site';
+
+const first = ['ai-back-office', 'ai-adoption-partner', 'geo-aeo'];
+const deck: DeckCard[] = [...methods]
+	.filter((m) => m.price.jp ?? m.price.global)
+	.sort((a, b) => (first.indexOf(b.id) + 1 ? 4 - first.indexOf(b.id) : 0) - (first.indexOf(a.id) + 1 ? 4 - first.indexOf(a.id) : 0))
+	.map((m) => {
+		const p = (m.price.jp ?? m.price.global)!;
+		return { id: m.id, no: m.no, name: m.name, category: m.category, icon: m.icon, price: `${unitLabel(p.unit)} ${priceText(p)}`.trim(), reality: m.reality, difficulty: m.estimates.difficulty, evidence: m.evidence };
+	});
+const kpis = [[methods.length, '手法', '図鑑に収録'], [officialProviderCount, '社', '公開価格を確認'], [caseCount, '件', '事例とデータ'], [regionCount, 'か国・地域', '国内外を比較']];
+const next = [
+	{ href: '/pricing/', icon: ChartColumnBig, title: '相場を見比べる', text: '国内の顧問料から海外のMVP開発まで、公開価格をグラフで比べます。' },
+	{ href: '/simulator/', icon: Calculator, title: '自分の数字で試す', text: '単価と件数を動かして、利益と実効時給を確かめます。' },
+	{ href: '/playbooks/', icon: MapIcon, title: '手順書で始める', text: '6つの始め方を、チェックを付けながら進められます。' },
+];
+---
+
+<AppPage title="AIで稼ぐ方法大全" description={`AIで稼ぐ${methods.length}の方法を、出典つきのデータで見比べて試せる図鑑です。`}>
+	{/* 傾けたカードの角で横スクロールが出ないようにする */}
+	<div class="overflow-x-clip">
+	<section class="wrap grid items-center gap-x-10 gap-y-12 pt-10 pb-14 md:pt-16 md:pb-20 lg:grid-cols-[1.25fr_1fr]">
+		<div>
+			<h1 id="_top" class="jp-break text-[clamp(2.1rem,10.4vw,2.75rem)] leading-[1.18]! font-extrabold tracking-tight md:text-[4.25rem]">AIで稼ぐ方法、<br /><span class="whitespace-nowrap text-brand-ink">ぜんぶ見比べよう。</span></h1>
+			<p class="mt-6 max-w-xl text-base md:text-lg">顧問、受託、アプリ、コンテンツ。{methods.length}の方法を、出典のある価格と現実ラインで並べました。気になるカードから開いてみてください。</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a href="#shindan" class={buttonVariants({ size: 'lg' }) + ' text-on-brand!'}>30秒で診断する</a>
+				<a href="#zukan" class={buttonVariants({ size: 'lg', variant: 'outline' })}>図鑑を見る</a>
+			</div>
+		</div>
+		<HeroDeck client:load cards={deck} />
+	</section>
+	</div>
+	<section class="wrap mb-16 md:mb-20" aria-label="収録データ">
+		<dl class="grid grid-cols-2 gap-x-6 gap-y-7 border-y border-line py-8 md:grid-cols-4">
+			{kpis.map(([n, u, l]) => <div class="flex flex-col-reverse"><dt class="text-sm font-bold">{l}</dt><dd class="num text-5xl leading-tight font-semibold text-ink md:text-6xl">{n}<span class="ml-1 font-sans text-lg font-bold">{u}</span></dd></div>)}
+		</dl>
+	</section>
+
+	<Explorer client:load methods={methods} fx={fx} />
+
+	<section class="wrap mt-24" aria-labelledby="next-title">
+		<h2 id="next-title" class="text-2xl font-extrabold md:text-3xl">気になる方法が見つかったら</h2>
+		<ul class="mt-6 grid gap-5 md:grid-cols-3">
+			{next.map((n) => (
+				<li><a href={n.href} class="group flex h-full flex-col rounded-3xl bg-brand-soft p-7 transition-shadow hover:shadow-lift">
+					<n.icon className="size-9 text-brand-ink" aria-hidden="true" />
+					<h3 class="mt-5 text-lg font-extrabold">{n.title}</h3><p class="mt-1 text-[0.95rem]">{n.text}</p>
+					<ArrowRight className="mt-6 size-5 text-brand-ink transition-transform group-hover:translate-x-1" aria-hidden="true" />
+				</a></li>
+			))}
+		</ul>
+	</section>
+
+	<section class="wrap mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr]" aria-labelledby="ev-title">
+		<div>
+			<h2 id="ev-title" class="jp-break text-2xl font-extrabold md:text-3xl">その数字、誰が言っているか</h2>
+			<p class="mt-3">すべての手法に、出典の信頼度を付けています。「月◯万円稼いだ」という本人の話と、公式の料金表は同じ重さではありません。</p>
+			<a href={REPO_URL} class={buttonVariants({ variant: 'outline' }) + ' mt-6'}>GitHubで情報を追加する</a>
+		</div>
+		<dl class="divide-y divide-line border-y border-line">
+			{EVIDENCE_KEYS.map((k) => <div class="grid grid-cols-[6.5rem_1fr] items-start gap-3 py-4"><dt><EvidenceBadge value={k} /></dt><dd class="text-[0.95rem]">{EVIDENCE[k].description}</dd></div>)}
+		</dl>
+	</section>
+</AppPage>

@@ -1,0 +1,39 @@
+id: ai-governance
+no: 16
+name: AIの法対応・社内ルール整備
+category: advisory
+icon: scale
+summary: EU AI Actなどの規制や、社内のAI利用ルールへの対応を支援する。
+how_it_earns: 診断・評価1件ごとの固定料金。
+price:
+  jp: null
+  global:
+    currency: EUR
+    unit: project
+    min: 1500
+    max: 25000
+    note: AI Act対応の二次情報と検索結果の要約
+reality: 日本国内の公開価格は今回集めていない。欧州と取引する会社が主な相手になる。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 5
+  saturation: 1
+  first_revenue: 3か月〜
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - business
+regions:
+  - eu
+evidence: secondary
+suited_for: 法務・品質管理の経験者
+risks:
+  - 法律事務は資格が要る場合がある。弁護士と組む
+  - 規制の日程が変わるため、毎回原文で確認する
+playbook: null
+sources:
+  - title: aiactblog.nl AI Act対応費用
+    url: https://www.aiactblog.nl/en/posts/what-does-eu-ai-act-compliance-cost-realistic-numbers
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

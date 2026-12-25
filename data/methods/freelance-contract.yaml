@@ -1,0 +1,77 @@
+id: freelance-contract
+no: 26
+name: フリーランス案件（準委任・クラウドソーシング）
+category: development
+icon: laptop
+summary: エージェントや募集サイトを通じて、AI開発・自動化の案件に参加する。
+how_it_earns: 準委任の月額、時給、または小さな固定報酬。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 700000
+    max: 1500000
+    note: 週5稼働が中心の掲示。募集サイトでは時給1,500〜4,000円、出品は4,000〜10万円
+  global:
+    currency: USD
+    unit: hour
+    min: 15
+    max: 150
+    note: Upworkの募集の中央値$15〜35、目安$30〜150（検索要約）
+reality: 入口で大きく分かれる。月70万円以上の掲示は経験年数の条件つき。募集サイトは1件に41人・139人の応募を確認した。
+margin_note: 道具代は小さい。営業と待ちの時間も時給に含めて考える
+estimates:
+  difficulty: 2
+  saturation: 5
+  first_revenue: 数週間〜2か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - beginner
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: まず実績を作りたい人、開発経験者
+risks:
+  - 応募数が多い。小さくても見せられる試作を用意する
+  - 手数料と提案時間を引いた時給で選ぶ
+playbook: null
+sources:
+  - title: クラウドワークス n8n・Make・Dify自動化の募集
+    url: https://crowdworks.jp/public/jobs/13396540
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: クラウドワークス 業務自動化の募集
+    url: https://crowdworks.jp/public/jobs/13104574
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: ココナラ Dify構築代行の出品
+    url: https://coconala.com/services/3855990
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: ココナラ Dify×Azureボットの出品
+    url: https://coconala.com/services/3398714
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 週11件のAI案件の集計（X投稿）
+    url: https://x.com/Gunsou_Ai/status/2135994215041523952
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AI駆動開発の導入定着案件（X掲示）
+    url: https://x.com/bi_freelance/status/2134850118079627465
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: "Reddit: Upworkで初$1,000"
+    url: https://www.reddit.com/r/automation/comments/1v0p807/i_made_my_first_1000_on_upwork_with_ai_automation/
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

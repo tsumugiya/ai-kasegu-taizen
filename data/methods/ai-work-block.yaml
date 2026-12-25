@@ -1,0 +1,55 @@
+id: ai-work-block
+no: 9
+name: 定額の「AI作業枠」
+category: client-work
+icon: timer
+summary: 月に決まった回数・時間だけ、依頼された自動化や改善をこなす。
+how_it_earns: 月額の定額。毎月の作業枠を売る。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 110000
+    max: 330000
+    note: 月1〜3枠の小規模構築を含む公開例（税込）
+  global:
+    currency: USD
+    unit: month
+    min: 997
+    max: 1995
+reality: 小回りが利く1人事業に合う。枠の消化ルールが曖昧だと、時間単価が下がる。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 2
+  first_revenue: 約1か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 小回りが利く1人事業主
+risks:
+  - 「使い放題」にするなら公正利用の上限を書く
+  - 依頼が来ない月の解約を防ぐ提案が要る
+playbook: null
+sources:
+  - title: Build My Workflow
+    url: https://www.buildmyworkflow.io/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 1771 Co Pricing
+    url: https://1771.co/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: BoostX AI顧問
+    url: https://boostx-inc.com/ai-advisor/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

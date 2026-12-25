@@ -1,0 +1,41 @@
+---
+import { MessagesSquare } from 'lucide-react';
+import { GISCUS, REPO_URL } from '@/config/site';
+const ready = Boolean(GISCUS.repoId && GISCUS.categoryId);
+---
+<section aria-labelledby="comments-title">
+	<h2 id="comments-title" class="text-xl font-extrabold">やってみた感想・質問</h2>
+	{ready ? (
+		<giscus-box class="mt-4 block min-h-64" data-repo={GISCUS.repo} data-repo-id={GISCUS.repoId} data-category={GISCUS.category} data-category-id={GISCUS.categoryId}></giscus-box>
+	) : (
+		<div class="mt-4 rounded-2xl border border-dashed border-brand/50 bg-brand-soft p-6 sm:flex sm:items-start sm:gap-5">
+			<span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-on-brand"><MessagesSquare className="size-6" aria-hidden="true" /></span>
+			<div class="mt-4 sm:mt-0">
+				<p class="font-bold text-ink">公開後、ここにコメント欄が開きます</p>
+				<p class="mt-1 text-sm">GitHub Discussions と連携し、手順書ごとに質問や結果を共有できます。投稿には GitHub アカウントが必要です。</p>
+				<a class="mt-3 inline-block text-sm font-bold text-brand-ink underline underline-offset-4" href="/guide/comments/">コメント欄の設定方法を見る</a>
+			</div>
+		</div>
+	)}
+</section>
+{ready && (
+	<script>
+		const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light');
+		class GiscusBox extends HTMLElement {
+			connectedCallback() {
+				// 近づいたときに初めて外部サービスへ接続する
+				const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); this.load(); } }, { rootMargin: '300px' });
+				io.observe(this);
+				new MutationObserver(() => this.querySelector('iframe')?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app'))
+					.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+			}
+			load() {
+				const s = document.createElement('script');
+				Object.entries({ src: 'https://giscus.app/client.js', async: '', crossorigin: 'anonymous', 'data-repo': this.dataset.repo!, 'data-repo-id': this.dataset.repoId!, 'data-category': this.dataset.category!, 'data-category-id': this.dataset.categoryId!, 'data-mapping': 'pathname', 'data-strict': '1', 'data-reactions-enabled': '1', 'data-input-position': 'top', 'data-lang': 'ja', 'data-theme': theme() })
+					.forEach(([k, v]) => s.setAttribute(k, v));
+				this.append(s);
+			}
+		}
+		customElements.define('giscus-box', GiscusBox);
+	</script>
+)}

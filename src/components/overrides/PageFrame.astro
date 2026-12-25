@@ -1,0 +1,25 @@
+---
+import Default from '@astrojs/starlight/components/PageFrame.astro';
+import { Library, ChartColumnBig, Calculator, Map, Quote } from 'lucide-react';
+import { NAV } from '@/config/site';
+const ICON = { library: Library, chart: ChartColumnBig, calculator: Calculator, map: Map, quote: Quote };
+const path = Astro.url.pathname;
+const active = (href: string) => (href === '/' ? path === '/' || path.startsWith('/methods/') : path.startsWith(href));
+---
+
+<Default>
+	<slot name="header" slot="header" />
+	<slot name="sidebar" slot="sidebar" />
+	<slot />
+</Default>
+<nav class="app fixed inset-x-0 bottom-0 z-[4] grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden print:hidden" aria-label="メイン（下部）">
+	{NAV.map((n) => {
+		const Icon = ICON[n.icon];
+		return (
+			<a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class="flex h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-bold text-ink-3 aria-[current=page]:text-brand-ink">
+				<Icon className="size-[1.35rem]" aria-hidden="true" />
+				{n.label}
+			</a>
+		);
+	})}
+</nav>

@@ -1,0 +1,11 @@
+# 円換算に使う為替レート（1単位あたりの円）。更新するときは date と source も直してください。
+date: 2026-12-25
+source: https://open.er-api.com/v6/latest/USD
+rates:
+  JPY: 1
+  USD: 161.93
+  EUR: 173.33
+  GBP: 206.99
+  CNY: 24.21
+  INR: 1.742
+  AUD: 105.53

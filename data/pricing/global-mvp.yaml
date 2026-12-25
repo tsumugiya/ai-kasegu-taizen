@@ -1,0 +1,192 @@
+- id: codeaamy
+  provider: Codeaamy
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: MVP
+      min: 1800
+      max: 5000
+  note: 2〜8週。着手50%・完成50%。
+  sources:
+    - title: Codeaamy
+      url: https://www.codeaamy.com/mvp-studio/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: houseofmvps
+  provider: HouseofMVPs
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 下位
+      min: 3999
+      max: 3999
+    - name: 中位
+      min: 7499
+      max: 7499
+    - name: 上位
+      min: 14999
+      max: null
+  note: 1〜4週。
+  sources:
+    - title: HouseofMVPs
+      url: https://houseofmvps.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: gigabit
+  provider: Gigabit
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: MVP
+      min: 3990
+      max: null
+  note: 2〜4週。利用の流れ1本・ログイン・管理画面。
+  sources:
+    - title: Gigabit
+      url: https://gigabit.agency/insights/ai-mvp-cost/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: tessellate
+  provider: Tessellate Labs
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 固定
+      min: 5000
+      max: 5000
+  note: 2〜4週。コードと権利は顧客。
+  sources:
+    - title: Tessellate Labs
+      url: https://tessellatelabs.com/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: tplex
+  provider: TPLEX
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 固定
+      min: 5000
+      max: 15000
+  note: 14日。
+  sources:
+    - title: TPLEX
+      url: https://tplex.com/en/expertise/mvp-development/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: phizenix
+  provider: Phizenix
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: MVP
+      min: 10000
+      max: 10000
+  note: 2週。追加は1回$4,500。
+  sources:
+    - title: Phizenix
+      url: https://www.phizenix.com/mvp-studio
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: colab27
+  provider: 27 Colab
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 開発
+      min: 15000
+      max: null
+  note: 設計2週間$3,500の後に見積もる。
+  sources:
+    - title: 27 Colab
+      url: https://27colab.com/blog/what-an-mvp-costs
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: upsilon
+  provider: Upsilon
+  market: us
+  segment: mvp
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: MVP
+      min: 20000
+      max: 65000
+  note: 3か月以内。
+  sources:
+    - title: Upsilon
+      url: https://upsilonit.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: rocking
+  provider: Rocking Tech（修理・点検）
+  market: uk
+  segment: mvp
+  currency: GBP
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 点検
+      min: 1950
+      max: 1950
+    - name: 続ける・作り直すの判断
+      min: 4950
+      max: 4950
+    - name: 開発
+      min: 25000
+      max: null
+  note: AIで作ったアプリの修理。点検は7営業日。
+  sources:
+    - title: Rocking Tech（修理・点検）
+      url: https://rockingtech.co.uk/products/platform-rescue
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25

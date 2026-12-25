@@ -1,0 +1,39 @@
+id: zero-setup-agent
+no: 10
+name: 構築無料・月額のみのエージェント貸し
+category: client-work
+icon: key-round
+summary: 作る費用は0円にして、動く仕組みを月額で貸す。
+how_it_earns: 12か月などの契約期間で構築費を回収する。
+price:
+  jp: null
+  global:
+    currency: AUD
+    unit: month
+    min: 1000
+    max: null
+    note: 税別・12か月契約の例。モデル利用料込み
+reality: 仕組みを使い回せる開発者に向く。途中解約と利用量の増加が主な危険。
+margin_note: 初期は持ち出し。回収までの月数を先に計算する
+estimates:
+  difficulty: 4
+  saturation: 1
+  first_revenue: 約2か月
+  start_cost: under300k
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - au
+evidence: official
+suited_for: 部品を使い回せる開発者
+risks:
+  - 所有権が売り手側に残ることを明示する
+  - 利用量が増えると赤字になる
+playbook: null
+sources:
+  - title: Sand Labs Managed AI Agents
+    url: https://sandlabs.com.au/managed-ai-agents
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

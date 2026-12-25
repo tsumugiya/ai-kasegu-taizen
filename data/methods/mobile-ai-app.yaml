@@ -1,0 +1,29 @@
+id: mobile-ai-app
+no: 33
+name: スマホのAIアプリ
+category: product
+icon: smartphone
+summary: 写真や音声を使うAIアプリを作り、ストアで提供する。
+how_it_earns: 月額のアプリ内課金。
+price:
+  jp: null
+  global: null
+reality: 売却された例はあるが金額は非公開。集客力が結果を左右すると推定。
+margin_note: ストア手数料と広告費が引かれる
+estimates:
+  difficulty: 4
+  saturation: 4
+  first_revenue: 1〜6か月
+  start_cost: under50k
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - us
+evidence: estimate
+suited_for: 短尺動画で集客できる人
+risks:
+  - 広告費が先に出ていく
+  - 健康・美容の表現は規制を確認する
+playbook: null
+sources: []

@@ -1,0 +1,39 @@
+id: ai-retrofit
+no: 22
+name: 既存ソフトへのAI組み込み改修
+category: development
+icon: puzzle
+summary: 長く使われている業務ソフトに、要約・検索・入力補助を足す。
+how_it_earns: 改修費と保守費。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 500000
+    max: null
+    note: LLM・RAG組み込みの例。検索結果の要約で見たもので本文は未確認
+  global: null
+reality: 保守契約のある会社なら、営業なしで提案できる。海外の相場は不明。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 2
+  first_revenue: 1〜3か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - developer
+regions:
+  - jp
+evidence: secondary
+suited_for: 保守案件を持つ会社・開発者
+risks:
+  - AIが止まっても元の機能が動くようにする
+  - 利用料の負担者を決める
+playbook: null
+sources:
+  - title: shikumika-lab 開発メニュー
+    url: https://www.shikumika-lab.com/development
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25

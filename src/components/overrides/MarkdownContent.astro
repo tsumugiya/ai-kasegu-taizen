@@ -1,0 +1,26 @@
+---
+// 手順書は安全のため .md だけにしている。チェックリストとコメント欄は、ここで本文の前後に差し込む。
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import PlaybookTracker from '../islands/PlaybookTracker';
+import Comments from '../Comments.astro';
+const { entry } = Astro.locals.starlightRoute;
+const { app, playbook } = entry.data;
+const slug = entry.id.split('/').pop()!;
+---
+{app ? <div class="app"><slot /></div> : (
+	<>
+		{playbook && <div class="not-content app"><PlaybookTracker client:load slug={slug} playbook={playbook} /></div>}
+		<Default><slot /></Default>
+		{playbook && <div class="not-content app mt-14"><Comments /></div>}
+	</>
+)}
+
+<script>
+	// 横にはみ出す表は、キーボードでもスクロールできるようにする。
+	const mark = () => document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((t) => {
+		if (t.scrollWidth > t.clientWidth) t.tabIndex = 0;
+		else t.removeAttribute('tabindex');
+	});
+	mark();
+	addEventListener('resize', mark);
+</script>

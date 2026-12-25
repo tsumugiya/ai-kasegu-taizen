@@ -1,0 +1,81 @@
+- id: ih-parakeet
+  title: ParakeetAI 2年弱で月商 $1M超
+  note: 面接支援AI。利用者150万超という本人の説明。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: indiehackers
+  posted_at: null
+  url: https://www.indiehackers.com/post/tech/from-weekend-project-to-1m-mrr-in-two-years-YRaa1QlGTjaqh0XgzWkc
+  body_checked: true
+  checked_at: 2026-12-25
+  monthly_revenue:
+    amount: 1000000
+    currency: USD
+- id: ih-leadmore
+  title: Leadmore AI 月次売上 $30K超
+  note: 法人向けのAIマーケティング。古い記事の可能性がある。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: indiehackers
+  posted_at: null
+  url: https://www.indiehackers.com/post/tech/hitting-30k-mrr-with-an-ai-marketing-product-n59ORJCYjnZC61Q096UL
+  body_checked: true
+  checked_at: 2026-12-25
+  monthly_revenue:
+    amount: 30000
+    currency: USD
+- id: ih-design
+  title: AIデザインツール 短期間で月次売上 $10K
+  note: 期間の説明が記事の中で「1か月」と「2か月」に分かれている。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: indiehackers
+  posted_at: null
+  url: https://www.indiehackers.com/post/tech/hitting-10k-mrr-in-six-weeks-with-an-ai-design-tool-pEvmU5qkWS6ny0AR9SUv
+  body_checked: true
+  checked_at: 2026-12-25
+  monthly_revenue:
+    amount: 10000
+    currency: USD
+- id: ih-meerkats
+  title: Meerkats.ai 公開4週で月次売上 $3K超
+  note: 代行サービスも売り、運営費をまかなっている。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: indiehackers
+  posted_at: null
+  url: https://www.indiehackers.com/post/tech/growing-an-ai-orchestration-platform-to-3k-mrr-in-4-weeks-gK3zYDqQjXYG9ANwmxzA
+  body_checked: true
+  checked_at: 2026-12-25
+  monthly_revenue:
+    amount: 3000
+    currency: USD
+- id: ih-mirr
+  title: Mirr 売上は4月$22.3K→6月$13.8K→8月$22.1K
+  note: 記事の書き手が決済データと照合。売上が上下する様子が分かる。
+  kind: payment_linked
+  evidence: secondary
+  region: global
+  channel: indiehackers
+  posted_at: null
+  url: https://www.indiehackers.com/post/numbers/mirr-doubled-stalled-for-five-months-then-took-off-again-mZgmj11l702Mz2Sx7ouj
+  body_checked: true
+  checked_at: 2026-12-25
+- id: ih-rakazo
+  title: Rakazo 4週で $120→$5,000超
+  note: オープンソースのAIエージェント。
+  kind: self_reported
+  evidence: self_reported
+  region: global
+  channel: indiehackers
+  posted_at: null
+  url: https://www.indiehackers.com/post/numbers/an-open-source-ai-agent-app-says-its-mrr-went-from-120-to-over-5k-in-a-month-XloVSrMxZEkHGrTLGUP6
+  body_checked: true
+  checked_at: 2026-12-25
+  monthly_revenue:
+    amount: 5000
+    currency: USD

@@ -1,0 +1,167 @@
+@layer base, starlight, theme, components, utilities;
+@import '@fontsource-variable/outfit' layer(base);
+@import '@fontsource/line-seed-jp/400.css' layer(base);
+@import '@fontsource/line-seed-jp/700.css' layer(base);
+@import '@fontsource/line-seed-jp/800.css' layer(base);
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --font-sans: 'LINE Seed JP', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  --font-num: 'Outfit Variable', 'LINE Seed JP', sans-serif;
+  /* つむぎやグリーン #265b43 を 800 に置いた階調。Starlight 側もこれを使う。 */
+  --color-accent-50: #effaf4;
+  --color-accent-100: #d8f3e3;
+  --color-accent-200: #b0e6ca;
+  --color-accent-300: #7dd3aa;
+  --color-accent-400: #47b985;
+  --color-accent-500: #249d69;
+  --color-accent-600: #177f54;
+  --color-accent-700: #1f6b4b;
+  --color-accent-800: #265b43;
+  --color-accent-900: #1b4532;
+  --color-accent-950: #0f2c20;
+  --color-gray-50: #f6faf8;
+  --color-gray-100: #ecf3ef;
+  --color-gray-200: #dbe6e0;
+  --color-gray-300: #bccbc3;
+  --color-gray-400: #8fa399;
+  --color-gray-500: #53675e;
+  --color-gray-600: #45584f;
+  --color-gray-700: #2f4038;
+  --color-gray-800: #1a2822;
+  --color-gray-900: #0f1915;
+  --color-gray-950: #0a120f;
+}
+
+/* 自作画面の色。ライト/ダークは Starlight と同じ data-theme だけで切り替わる。 */
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-sunken: var(--app-sunken);
+  --color-ink: var(--app-ink);
+  --color-ink-2: var(--app-ink-2);
+  --color-ink-3: var(--app-ink-3);
+  --color-line: var(--app-line);
+  --color-brand: var(--app-brand);
+  --color-brand-ink: var(--app-brand-ink);
+  --color-brand-soft: var(--app-brand-soft);
+  --color-on-brand: var(--app-on-brand);
+  --color-sun: var(--app-sun);
+  --color-sun-soft: var(--app-sun-soft);
+  --color-sun-ink: var(--app-sun-ink);
+  --color-danger: var(--app-danger);
+  --shadow-card: var(--app-shadow-card);
+  --shadow-lift: var(--app-shadow-lift);
+}
+
+@layer base {
+  :root {
+    --app-canvas: #0f1915;
+    --app-surface: #16231d;
+    --app-sunken: #1d2d26;
+    --app-ink: #eef6f1;
+    --app-ink-2: #b9cac1;
+    --app-ink-3: #8fa399;
+    --app-line: #2a3c33;
+    --app-brand: #47b985;
+    --app-brand-ink: #8be0b7;
+    --app-brand-soft: #1b3a2c;
+    --app-on-brand: #07150e;
+    --app-sun: #f2ab35;
+    --app-sun-soft: #3a2c10;
+    --app-sun-ink: #f8cb7c;
+    --app-danger: #f08a7c;
+    --app-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --app-shadow-lift: 0 18px 40px -16px rgb(0 0 0 / 0.7);
+    --cat-client-work: #1fa06c;
+    --cat-advisory: #c97f12;
+    --cat-development: #4f7fe0;
+    --cat-product: #d4568c;
+    --cat-content: #8f6bdc;
+    --cat-emerging: #1597a5;
+    --chart-1: #1fa06c;
+    --chart-2: #c97f12;
+    --chart-3: #4f7fe0;
+    --chart-muted: #3d5148;
+    --chart-grid: #263830;
+  }
+  :root[data-theme='light'] {
+    --app-canvas: #f6faf8;
+    --app-surface: #ffffff;
+    --app-sunken: #ecf3ef;
+    --app-ink: #12211a;
+    --app-ink-2: #3f5249;
+    --app-ink-3: #53675e;
+    --app-line: #dbe6e0;
+    --app-brand: #265b43;
+    --app-brand-ink: #1f6b4b;
+    --app-brand-soft: #dcf2e6;
+    --app-on-brand: #ffffff;
+    --app-sun: #f2a41f;
+    --app-sun-soft: #fdf0d5;
+    --app-sun-ink: #7d4f00;
+    --app-danger: #b3402f;
+    --app-shadow-card: 0 1px 2px rgb(18 33 26 / 0.05), 0 6px 18px -12px rgb(18 33 26 / 0.18);
+    --app-shadow-lift: 0 24px 48px -20px rgb(18 33 26 / 0.32);
+    --cat-client-work: #1c8f5f;
+    --cat-advisory: #d98200;
+    --cat-development: #3566c9;
+    --cat-product: #c2417a;
+    --cat-content: #7a54c7;
+    --cat-emerging: #008fa3;
+    --chart-1: #1c8f5f;
+    --chart-2: #d98200;
+    --chart-3: #3566c9;
+    --chart-muted: #c3d3ca;
+    --chart-grid: #e4ece8;
+  }
+
+  /* 自作画面と重ね表示の中だけで使う最小限のリセット */
+  .app :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
+  .app :where(h1, h2, h3, h4) { font-size: inherit; font-weight: inherit; line-height: 1.35; color: var(--app-ink); }
+  .app :where(ul, ol) { list-style: none; }
+  .app :where(a) { color: inherit; text-decoration: none; }
+  .app :where(button) { background: transparent; color: inherit; padding: 0; cursor: pointer; }
+  .app :where(button:disabled) { cursor: not-allowed; opacity: 0.5; }
+  .app :where(svg) { display: block; flex-shrink: 0; }
+  .app :where(table) { border-collapse: collapse; width: 100%; }
+  .app :where(input, select) { color: inherit; background: transparent; }
+  .app { color: var(--app-ink-2); line-height: 1.7; }
+}
+
+@layer components {
+  :root { --sl-nav-height: 4rem; --sl-font: var(--font-sans); --sl-content-width: 46rem; }
+  body { background: var(--app-canvas); }
+  :root { --sl-color-bg: var(--app-canvas); --sl-color-bg-nav: var(--app-surface); --sl-color-bg-sidebar: var(--app-canvas); --sl-color-text: var(--app-ink-2); --sl-color-hairline: var(--app-line); --sl-color-hairline-shade: var(--app-line); }
+  :root[data-theme='light'] { --sl-color-text-accent: #1f6b4b; }
+  /* 手順書の「ヒント」枠をサイトの緑にそろえる */
+  :root { --sl-color-purple-low: var(--app-brand-soft); --sl-color-purple: var(--app-brand); --sl-color-purple-high: var(--app-brand-ink); }
+
+  :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--app-sun); outline-offset: 2px; }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-feature-settings: 'palt'; }
+  .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+  .jp-break { word-break: auto-phrase; text-wrap: balance; }
+
+  /* 読み物の見出しは画面が大きくても控えめに */
+  .sl-markdown-content :is(h2) { font-size: 1.6rem; font-weight: 700; padding-top: 0.75rem; }
+  .sl-markdown-content :is(h3) { font-size: 1.2rem; font-weight: 700; }
+  .sl-markdown-content :is(table) { font-size: 0.925rem; }
+
+  /* 下のタブバーに隠れないようにする */
+  @media (max-width: 49.99rem) {
+    body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+    html { scroll-padding-bottom: 5rem; }
+  }
+  .recharts-surface:focus { outline: none; }
+  .recharts-text { font-family: var(--font-sans); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@view-transition { navigation: auto; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(60px); opacity: 0; } }
+@keyframes slide { from { transform: translateX(60px); opacity: 0; } }

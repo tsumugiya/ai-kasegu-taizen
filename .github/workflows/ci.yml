@@ -1,0 +1,42 @@
+name: CI
+
+# フォークからのPRも安全に検査するための決まり:
+# - pull_request_target は使わない（投稿されたコードに書き込み権限や秘密情報を渡さない）
+# - 権限は読み取りだけ。シークレットを参照しない
+# - このワークフローからはデプロイしない
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # 依存パッケージの処理より先に、投稿内容だけを検査する
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: 形式・秘密情報・絶対パスの検査
+        run: node scripts/check-content.mjs
+      - run: npm ci --ignore-scripts
+      - name: データと型の検査
+        run: npm run validate && npm run typecheck
+      - name: ビルド
+        run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+      - name: サイト内リンクの検査
+        run: npm run check:links

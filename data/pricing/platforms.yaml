@@ -1,0 +1,280 @@
+- id: coconala-3294210
+  provider: "ココナラ: Difyの立ち上げ支援"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 5000
+      max: 5000
+  note: この出品の販売5件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: Difyの立ち上げ支援"
+      url: https://coconala.com/services/3294210
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-4156668
+  provider: "ココナラ: Dify×LINE連携ボット"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 4000
+      max: 50000
+  note: この出品の販売0件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: Dify×LINE連携ボット"
+      url: https://coconala.com/services/4156668
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-3855990
+  provider: "ココナラ: Dify構築代行"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 30000
+      max: 30000
+  note: この出品の販売2件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: Dify構築代行"
+      url: https://coconala.com/services/3855990
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-3956251
+  provider: "ココナラ: Difyチャットボット"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 50000
+      max: 50000
+  note: この出品の販売0件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: Difyチャットボット"
+      url: https://coconala.com/services/3956251
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-3398714
+  provider: "ココナラ: Dify×Azureのボット"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 100000
+      max: 100000
+  note: この出品の販売1件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: Dify×Azureのボット"
+      url: https://coconala.com/services/3398714
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-4349645
+  provider: "ココナラ: AI業務システム・アプリ開発"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 10000
+      max: 10000
+  note: この出品の販売3件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: AI業務システム・アプリ開発"
+      url: https://coconala.com/services/4349645
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-4341959
+  provider: "ココナラ: Claude CodeとMCPの導入代行"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 25000
+      max: 25000
+  note: この出品の販売0件（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: Claude CodeとMCPの導入代行"
+      url: https://coconala.com/services/4341959
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: coconala-4164898
+  provider: "ココナラ: アプリ作りの伴走"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基本額
+      min: 9500
+      max: 9500
+  note: この出品の販売0件・受付休止中（確認日時点）。オプションなしの基本額。
+  sources:
+    - title: "ココナラ: アプリ作りの伴走"
+      url: https://coconala.com/services/4164898
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cw-13396540
+  provider: "クラウドワークス: n8n等の自動化"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 時給
+      min: 1500
+      max: 2000
+  note: 週10時間・6か月以上。応募41人（募集終了）。
+  sources:
+    - title: "クラウドワークス: n8n等の自動化"
+      url: https://crowdworks.jp/public/jobs/13396540
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cw-13104574
+  provider: "クラウドワークス: 業務自動化"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 時給
+      min: 3000
+      max: 4000
+  note: 週3時間。応募139人（募集終了）。
+  sources:
+    - title: "クラウドワークス: 業務自動化"
+      url: https://crowdworks.jp/public/jobs/13104574
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cw-13208237
+  provider: "クラウドワークス: 開発の伴走"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 固定
+      min: 11000
+      max: 11000
+  note: 応募11人・契約2人（募集終了）。
+  sources:
+    - title: "クラウドワークス: 開発の伴走"
+      url: https://crowdworks.jp/public/jobs/13208237
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cw-13076319
+  provider: "クラウドワークス: AI駆動開発の指導"
+  market: jp
+  segment: marketplace
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 固定
+      min: 5000
+      max: 10000
+  note: 応募22人・契約1人（募集終了）。
+  sources:
+    - title: "クラウドワークス: AI駆動開発の指導"
+      url: https://crowdworks.jp/public/jobs/13076319
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: upwork-guide
+  provider: Upwork 公式の目安
+  market: us
+  segment: marketplace
+  currency: USD
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: AIエージェント開発
+      min: 30
+      max: 150
+  note: 検索結果の要約で確認。本文は未確認。
+  sources:
+    - title: Upwork 公式の目安
+      url: https://www.upwork.com/resources/upwork-hourly-rates
+      evidence: secondary
+      body_checked: false
+      checked_at: 2026-12-25
+- id: upwork-actual
+  provider: Upwork 募集の中央値
+  market: us
+  segment: marketplace
+  currency: USD
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: AIコンサル
+      min: 15
+      max: 35
+  note: 検索結果の要約で確認。本文は未確認。
+  sources:
+    - title: Upwork 募集の中央値
+      url: https://uphunt.io/blog/upwork-ai-consultant-hourly-rate-2026-data
+      evidence: secondary
+      body_checked: false
+      checked_at: 2026-12-25

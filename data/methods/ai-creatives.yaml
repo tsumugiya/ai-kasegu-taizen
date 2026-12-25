@@ -1,0 +1,56 @@
+id: ai-creatives
+no: 36
+name: AI広告素材・LP・画像制作
+category: content
+icon: image
+summary: 広告画像やLPを、AIで試作を早く回しながら作る。
+how_it_earns: 制作1件ごとの報酬。素材の単品販売もある。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 100000
+    max: 200000
+    note: LP・サイト制作の受注の自己申告
+  global:
+    currency: USD
+    unit: month
+    min: 11.4
+    max: null
+    note: 素材販売の自己申告1件
+reality: 素材の単品販売は小さい。既存の取引先へ「試作を見せる」形のほうが受注報告がある。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 2
+  saturation: 4
+  first_revenue: 数週間
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - beginner
+    - business
+regions:
+  - jp
+  - us
+evidence: self_reported
+suited_for: デザインか営業の経験がある人
+risks:
+  - 生成物の権利と利用条件を確認する
+  - 単価が下がりやすい
+playbook: null
+sources:
+  - title: LP制作の受注報告（X投稿）
+    url: https://x.com/ojisan47_AI/status/2136210556524671342
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 試作を先に見せた受注報告（X投稿）
+    url: https://x.com/DesignNow_ai/status/2130225916001636729
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: "Reddit: AI生成コンテンツの4か月"
+    url: https://www.reddit.com/r/AI_Agents/comments/1vneax9/tried_monetizing_aigenerated_content_for_four/
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

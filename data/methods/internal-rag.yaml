@@ -1,0 +1,61 @@
+id: internal-rag
+no: 6
+name: 社内文書検索（RAG）の構築
+category: client-work
+icon: search
+summary: 社内の規程や手順書に答えるAI検索を、権限管理つきで作る。
+how_it_earns: 構築費と、文書更新・精度改善の月額。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 500000
+    max: null
+    note: 検索結果の要約で見た例。本文は未確認
+  global:
+    currency: USD
+    unit: project
+    min: 6000
+    max: 15500
+    note: 検索結果の要約で見た例。インドはRs250,000〜600,000の公開例
+reality: 作ることより、元の文書の整理と権限の設計に時間がかかる。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 3
+  first_revenue: 2〜4か月
+  start_cost: under50k
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - jp
+  - us
+  - in
+evidence: secondary
+suited_for: 権限と情報管理を扱える人
+risks:
+  - 見せてはいけない文書が答えに混ざる事故を防ぐ
+  - 古い文書が残ると答えの質が下がる
+playbook: null
+sources:
+  - title: shikumika-lab 開発メニュー
+    url: https://www.shikumika-lab.com/development
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25
+  - title: alpeshnakrani.com 社内文書検索
+    url: https://alpeshnakrani.com/solutions/permission-aware-internal-knowledge-rag/
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25
+  - title: Clutch掲載 生成AIパッケージ
+    url: https://clutch.co/profile/ninebit-computing-private/generative-ai-package
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25
+  - title: Codingclave AI Automation
+    url: https://codingclave.com/services/ai-automation
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

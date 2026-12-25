@@ -1,0 +1,261 @@
+- id: cn-light
+  provider: "中国: 軽いエージェント構築"
+  market: cn
+  segment: country
+  currency: CNY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 3000
+      max: 30000
+  note: 投稿型の開発者記事。公式価格ではない。
+  sources:
+    - title: "中国: 軽いエージェント構築"
+      url: https://developer.aliyun.com/article/1757733
+      evidence: secondary
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cn-rag
+  provider: "中国: 社内知識＋基幹接続"
+  market: cn
+  segment: country
+  currency: CNY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 50000
+      max: 150000
+  note: 投稿型の開発者記事。公式価格ではない。
+  sources:
+    - title: "中国: 社内知識＋基幹接続"
+      url: https://developer.aliyun.com/article/1757733
+      evidence: secondary
+      body_checked: true
+      checked_at: 2026-12-25
+- id: cn-multi
+  provider: "中国: 複数エージェント"
+  market: cn
+  segment: country
+  currency: CNY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 200000
+      max: 1000000
+  note: 上限は「100万元+」。投稿型の開発者記事。
+  sources:
+    - title: "中国: 複数エージェント"
+      url: https://developer.aliyun.com/article/1757733
+      evidence: secondary
+      body_checked: true
+      checked_at: 2026-12-25
+- id: in-bot
+  provider: "インド: ルール型ボット"
+  market: in
+  segment: country
+  currency: INR
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 35000
+      max: 125000
+  note: ""
+  sources:
+    - title: "インド: ルール型ボット"
+      url: https://codingclave.com/services/ai-automation
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: in-aibot
+  provider: "インド: WhatsApp AIボット"
+  market: in
+  segment: country
+  currency: INR
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 200000
+      max: 550000
+  note: ""
+  sources:
+    - title: "インド: WhatsApp AIボット"
+      url: https://codingclave.com/services/ai-automation
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: in-rag
+  provider: "インド: 社内文書検索"
+  market: in
+  segment: country
+  currency: INR
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 250000
+      max: 600000
+  note: ""
+  sources:
+    - title: "インド: 社内文書検索"
+      url: https://codingclave.com/services/ai-automation
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: eu-aiact-sme
+  provider: "欧州: AI Act対応（中小・初年度）"
+  market: eu
+  segment: country
+  currency: EUR
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 対応
+      min: 5000
+      max: 25000
+  note: 利用する側だけの中小企業。
+  sources:
+    - title: "欧州: AI Act対応（中小・初年度）"
+      url: https://www.aiactblog.nl/en/posts/what-does-eu-ai-act-compliance-cost-realistic-numbers
+      evidence: secondary
+      body_checked: true
+      checked_at: 2026-12-25
+- id: eu-aiact-mid
+  provider: "欧州: AI Act対応（中堅）"
+  market: eu
+  segment: country
+  currency: EUR
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 対応
+      min: 25000
+      max: 100000
+  note: 高リスクの候補を持つ会社。
+  sources:
+    - title: "欧州: AI Act対応（中堅）"
+      url: https://www.aiactblog.nl/en/posts/what-does-eu-ai-act-compliance-cost-realistic-numbers
+      evidence: secondary
+      body_checked: true
+      checked_at: 2026-12-25
+- id: in-whatsapp
+  provider: "インド: WhatsApp運用代行"
+  market: in
+  segment: country
+  currency: INR
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 下位
+      min: 25000
+      max: 25000
+    - name: 中位
+      min: 55000
+      max: 55000
+    - name: 上位
+      min: 100000
+      max: null
+  note: メッセージの通数料は別。
+  sources:
+    - title: "インド: WhatsApp運用代行"
+      url: https://edesy.in/services/managed-whatsapp-automation
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: ph-dev
+  provider: "フィリピン: AI開発者"
+  market: sea
+  segment: country
+  currency: USD
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 初級
+      min: 25
+      max: 25
+    - name: 中級
+      min: 30
+      max: 30
+    - name: 上級
+      min: 35
+      max: 35
+    - name: 主任
+      min: 40
+      max: null
+  note: 時間単価。
+  sources:
+    - title: "フィリピン: AI開発者"
+      url: https://fullscale.io/blog/ai-developer-rates-philippines/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: sea-senior
+  provider: "東南アジア: 上級開発者の中央値"
+  market: sea
+  segment: country
+  currency: USD
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: フィリピン
+      min: 75
+      max: 75
+    - name: ベトナム
+      min: 85
+      max: 85
+    - name: インドネシア
+      min: 93
+      max: 93
+  note: 検索結果の要約で確認。本文は未確認。
+  sources:
+    - title: "東南アジア: 上級開発者の中央値"
+      url: https://www.secondtalent.com/apac-salary-benchmark/
+      evidence: secondary
+      body_checked: false
+      checked_at: 2026-12-25
+- id: sg-senior
+  provider: "シンガポール: 上級開発者"
+  market: sea
+  segment: country
+  currency: USD
+  unit: hour
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 中央値
+      min: 155
+      max: 155
+  note: 検索結果の要約で確認。本文は未確認。
+  sources:
+    - title: "シンガポール: 上級開発者"
+      url: https://www.secondtalent.com/apac-salary-benchmark/
+      evidence: secondary
+      body_checked: false
+      checked_at: 2026-12-25

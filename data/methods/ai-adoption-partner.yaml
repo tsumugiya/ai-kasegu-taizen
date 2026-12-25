@@ -1,0 +1,71 @@
+id: ai-adoption-partner
+no: 11
+name: AI導入伴走・顧問
+category: advisory
+icon: handshake
+summary: 会社のAI活用を、相談・棚卸し・定着まで毎月いっしょに進める。
+how_it_earns: 月額の顧問料。単発の診断や構築を別料金で組み合わせる。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 30000
+    max: 1200000
+    note: 相談型は月3万〜10万円、伴走・定着型は月10万〜35万円に多い
+  global:
+    currency: USD
+    unit: month
+    min: 1200
+    max: 5000
+    note: コミュニティ会員の受注額という自己申告
+reality: 月額÷時間で見ると約0.5万〜2.5万円。金額より「何時間・どこまで作るか」で差が出る。
+margin_note: 不明（公開データなし）。人の時間が原価の中心
+estimates:
+  difficulty: 2
+  saturation: 4
+  first_revenue: 1〜3か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 業務を整理して説明できる人
+risks:
+  - 相談だけの低額顧問は解約されやすい
+  - 成果を数字で示せないと続かない
+playbook: ai-adoption-partner
+sources:
+  - title: DeC 料金プラン
+    url: https://www.dec-ai.com/plans
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: オシジョブ AIパッケージ
+    url: https://oshi-job.com/corporate/news/ai-packages-launch
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Fyve AI顧問サービス
+    url: https://fyve.co.jp/ai-advisor/services
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AIworker AI伴走
+    url: https://ai-worker.net/ai-banso/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AIgear AI顧問の料金解説
+    url: https://www.aigear.jp/blog/ai-komon-ryokin-soba.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AI Agency Inner Circle（X投稿）
+    url: https://x.com/AiInnerCircle/status/2132524770541412735
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

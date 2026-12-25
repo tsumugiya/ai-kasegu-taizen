@@ -1,0 +1,11 @@
+---
+import AppPage from '@/components/AppPage.astro';
+import CaseBoard from '@/components/islands/CaseBoard';
+import { cases, fx } from '@/lib/data';
+---
+<AppPage title="事例と生データ" description="X、Reddit、Indie Hackersの報告や売却事例、他国の数字を、出典の信頼度つきで並べました。" heading="うまくいった話も、0円の話も。" lead="投稿は本文を転載せず、事実の要点と元のリンクだけを載せています。自己申告の数字は、第三者が確かめたものではありません。">
+	<div class="wrap">
+		<CaseBoard client:load cases={cases} fx={fx} />
+		<p class="mt-10 max-w-3xl text-sm text-ink-3">表示回数などは確認日（2026-12-25）の値です。稼ぎ方を教える投稿には、教材や講座の販売を兼ねるものがあります。「決済連携」は、掲載サイトが決済サービスから取得したとしている数字です。</p>
+	</div>
+</AppPage>

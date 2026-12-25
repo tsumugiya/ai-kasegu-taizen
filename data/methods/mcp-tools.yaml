@@ -1,0 +1,34 @@
+id: mcp-tools
+no: 30
+name: MCPサーバー・エージェント向け道具
+category: product
+icon: cable
+summary: AIエージェントが外部のサービスを使うための接続部品を作る。
+how_it_earns: 利用料の分配、または有料版。
+price:
+  jp: null
+  global: null
+reality: 収益が出るのは5%未満という報告がある（検索結果の要約）。受託の見本として使う道もある。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 3
+  first_revenue: 不確実
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - developer
+regions:
+  - us
+evidence: secondary
+suited_for: 実験を楽しめる開発者
+risks:
+  - 権限の広すぎる接続は事故につながる
+  - 仕様の変化が速い
+playbook: null
+sources:
+  - title: Apify ヘルプ
+    url: https://help.apify.com/en/articles/12800725-ship-your-actor-and-get-paid
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25

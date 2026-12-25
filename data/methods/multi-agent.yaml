@@ -1,0 +1,56 @@
+id: multi-agent
+no: 7
+name: 複数エージェントの業務フロー
+category: client-work
+icon: network
+summary: 複数のAIと既存システムをつなぎ、部署をまたぐ業務を流す。
+how_it_earns: 大型の構築費と保守契約。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 5000000
+    max: 9000000
+    note: 受発注を丸ごと進めるAIの例（二次情報）
+  global:
+    currency: USD
+    unit: project
+    min: 15000
+    max: 40000
+    note: 上限は「40,000+」。中国は20万〜100万元+の例
+reality: 「$30Kのエージェントの多くは$4Kの自動化で足りる」という指摘もある。先に単純な方法を試す。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 5
+  saturation: 2
+  first_revenue: 3〜6か月
+  start_cost: corporate
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - jp
+  - us
+  - cn
+evidence: official
+suited_for: 業務系の開発経験者
+risks:
+  - 失敗したときに人へ戻す道筋が要る
+  - 検証期間が長く、着手金なしでは資金が苦しい
+playbook: null
+sources:
+  - title: AgixTech Pricing
+    url: https://agixtech.com/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 国内30社・50件の料金まとめ（X長文記事）
+    url: https://x.com/llm_app_lab/status/2136003579253063856
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 阿里雲 開発者記事
+    url: https://developer.aliyun.com/article/1757733
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

@@ -1,0 +1,39 @@
+id: apify-actor
+no: 31
+name: 収集・自動化部品の公開
+category: product
+icon: bot
+summary: データ収集などの部品を公開市場に出し、使われた分を受け取る。
+how_it_earns: 売上から実行費を引いた分配。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: month
+    min: 14
+    max: null
+    note: 稼いでいる人の中央値という分析（検索結果の要約）
+reality: 中央値は月$14という分析がある。副収入として考える。
+margin_note: 売上の80%から実行費を引く仕組み（検索結果の要約）
+estimates:
+  difficulty: 3
+  saturation: 3
+  first_revenue: 1〜3か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - developer
+regions:
+  - us
+evidence: secondary
+suited_for: 保守を続けられる人
+risks:
+  - 取得先の規約と個人情報に注意する
+  - サイトの変更で頻繁に壊れる
+playbook: null
+sources:
+  - title: Apify ヘルプ
+    url: https://help.apify.com/en/articles/12800725-ship-your-actor-and-get-paid
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25

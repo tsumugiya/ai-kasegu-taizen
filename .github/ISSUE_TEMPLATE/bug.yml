@@ -1,0 +1,16 @@
+name: 画面の不具合・改善
+description: 表示や操作の問題
+title: '[画面] '
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes: { label: ページのURL }
+    validations: { required: true }
+  - type: textarea
+    id: detail
+    attributes: { label: 起きたことと、期待した動き }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: 端末とブラウザ, placeholder: 'iPhone / Safari など' }

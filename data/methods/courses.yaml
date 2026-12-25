@@ -1,0 +1,47 @@
+id: courses
+no: 18
+name: 教材・講座販売
+category: advisory
+icon: book-open
+summary: 自分が実際にやったことを、記事・動画・講座にして売る。
+how_it_earns: 1本ごとの販売、または講座料。
+price:
+  jp:
+    currency: JPY
+    unit: item
+    min: 300
+    max: null
+    note: 有料記事は300円〜数千円/本の観察
+  global: null
+reality: 「135本で600円」という記録の紹介もある。実績が先、教材は後。
+margin_note: 複製の費用は小さい。集客の時間が主な費用
+estimates:
+  difficulty: 2
+  saturation: 5
+  first_revenue: 1〜2か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - beginner
+    - business
+    - developer
+regions:
+  - jp
+  - cn
+evidence: self_reported
+suited_for: 公開できる実績がある人
+risks:
+  - 「必ず稼げる」と読める宣伝をしない
+  - 高額講座は特定商取引法などの確認が要る
+playbook: null
+sources:
+  - title: note販売の記録（X投稿）
+    url: https://x.com/canarylab_jp/status/2136045594976329815
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 出品と有料記事の記録の紹介（X投稿）
+    url: https://x.com/naoNAOnaoN8888/status/2135944805842927690
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

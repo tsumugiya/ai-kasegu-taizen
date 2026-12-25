@@ -1,0 +1,22 @@
+name: データの訂正
+description: 間違い、古い情報、削除の依頼
+title: '[訂正] '
+labels: [correction]
+body:
+  - type: markdown
+    attributes: { value: このIssueは公開されます。非公開の情報や個人情報は書かないでください。 }
+  - type: input
+    id: page
+    attributes: { label: 間違いがあるページのURL }
+    validations: { required: true }
+  - type: textarea
+    id: detail
+    attributes: { label: 今の内容と、正しい内容 }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: 根拠になるURL }
+  - type: dropdown
+    id: relation
+    attributes: { label: 立場, options: [読者, 掲載された事業者・投稿者, その他] }
+    validations: { required: true }

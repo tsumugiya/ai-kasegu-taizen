@@ -1,0 +1,40 @@
+id: workflow-templates
+no: 24
+name: ワークフロー雛形の販売
+category: development
+icon: layout-template
+summary: n8nなどの自動化の雛形を、使い方の説明つきで売る。
+how_it_earns: 1本ごとの販売。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: item
+    min: 5
+    max: 97
+    note: 検索結果の要約で見た価格帯。本文は未確認
+reality: 売れる保証はない。受託で作ったものの一般化から始めると無駄が少ない。
+margin_note: 複製の費用は小さい。問い合わせ対応が負担になる
+estimates:
+  difficulty: 2
+  saturation: 4
+  first_revenue: 数週間（売れる保証なし）
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - business
+    - developer
+regions:
+  - us
+evidence: secondary
+suited_for: すでに作った物がある人
+risks:
+  - 顧客の情報や鍵を雛形に残さない
+  - 無料の雛形と競争になる
+playbook: null
+sources:
+  - title: n8nplace
+    url: https://n8nplace.com/
+    evidence: secondary
+    body_checked: false
+    checked_at: 2026-12-25

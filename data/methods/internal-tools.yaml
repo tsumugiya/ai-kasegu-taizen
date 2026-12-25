@@ -1,0 +1,55 @@
+id: internal-tools
+no: 23
+name: 社内向け小道具の開発
+category: development
+icon: hammer
+summary: 集計・通知・入力補助など、1部署で使う小さなツールを作る。
+how_it_earns: 1本ごとの固定価格と保守。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 200000
+    max: 600000
+    note: 1業務パック20万円（10営業日）、自動化開発60万円〜の公開例
+  global:
+    currency: USD
+    unit: project
+    min: 1500
+    max: 18000
+    note: AIエージェント開発の公開例。上限は「18,000+」
+reality: 小さく作って次の依頼につなげる。使われない道具を増やさない。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 2
+  first_revenue: 約1か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 業務系の開発者
+risks:
+  - 作った人しか直せない状態を避ける
+  - 利用者の声を聞く日を納品前に入れる
+playbook: null
+sources:
+  - title: DeC 料金プラン
+    url: https://www.dec-ai.com/plans
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Fyve AI顧問サービス
+    url: https://fyve.co.jp/ai-advisor/services
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: HouseofMVPs Pricing
+    url: https://houseofmvps.com/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

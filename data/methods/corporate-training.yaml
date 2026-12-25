@@ -1,0 +1,60 @@
+id: corporate-training
+no: 14
+name: 法人AI研修・ワークショップ
+category: advisory
+icon: presentation
+summary: 社員向けに、実際の業務を題材にしたAIの使い方を教える。
+how_it_earns: 1名あたり、または1回あたりの研修料。
+price:
+  jp:
+    currency: JPY
+    unit: person
+    min: 40000
+    max: 400000
+    note: 1社では20万〜200万円の幅。12時間40万円/名の公開例
+  global:
+    currency: USD
+    unit: project
+    min: 1995
+    max: null
+    note: 10人・半日の公開例
+reality: 助成金の上限額が価格の目安になっている。助成コースは令和8年度までの期間限定。
+margin_note: 不明（公開データなし）。教材を使い回せるほど準備時間が減る
+estimates:
+  difficulty: 2
+  saturation: 4
+  first_revenue: 約1か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - business
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 教えるのが得意な人
+risks:
+  - 助成の対象外規定がある。支給を約束しない
+  - 汎用のChatGPT研修は競争が激しい
+playbook: corporate-training
+sources:
+  - title: Uravation サービス料金
+    url: https://uravation.com/services/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Ai-Raku 研修
+    url: https://ai-raku.com/service/training/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 人材開発支援助成金（厚生労働省PDF）
+    url: https://www.mhlw.go.jp/content/11800000/001731978.pdf
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 1771 Co Pricing
+    url: https://1771.co/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

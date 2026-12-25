@@ -1,0 +1,5 @@
+---
+import Default from '@astrojs/starlight/components/ContentPanel.astro';
+const { app } = Astro.locals.starlightRoute.entry.data;
+---
+{app ? <slot /> : <Default><slot /></Default>}

@@ -1,0 +1,27 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import AppPage from '@/components/AppPage.astro';
+import Comments from '@/components/Comments.astro';
+import { MethodDetail } from '@/components/islands/MethodDetail';
+import { IconTile } from '@/components/ui/method-icon';
+import { fx, methods } from '@/lib/data';
+import type { Method } from '@/lib/types';
+export const getStaticPaths = () => methods.map((method) => ({ params: { id: method.id }, props: { method } }));
+const { method } = Astro.props as { method: Method };
+const related = methods.filter((m) => m.category === method.category && m.id !== method.id).sort((a, b) => Math.abs(a.no - method.no) - Math.abs(b.no - method.no)).slice(0, 4);
+---
+<AppPage title={method.name} description={method.summary}>
+	<div class="wrap grid gap-12 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+		<div class="min-w-0">
+			<a href="/#zukan" class="mb-6 inline-flex items-center gap-2 text-sm font-bold text-brand-ink"><ArrowLeft className="size-4" aria-hidden="true" />図鑑に戻る</a>
+			<MethodDetail method={method} fx={fx} standalone />
+			<div class="mt-14"><Comments /></div>
+		</div>
+		<aside aria-labelledby="related-title">
+			<h2 id="related-title" class="font-extrabold">近い方法</h2>
+			<ul class="mt-4 space-y-3">
+				{related.map((m) => <li><a href={`/methods/${m.id}/`} class="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 text-sm font-bold text-ink hover:border-brand"><IconTile name={m.icon} category={m.category} className="size-10 rounded-xl" />{m.name}</a></li>)}
+			</ul>
+		</aside>
+	</div>
+</AppPage>

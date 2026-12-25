@@ -1,0 +1,560 @@
+- id: xray
+  provider: XRay.Tech
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 15000
+      max: 15000
+  note: 最低3か月。設計2週間は$2,500固定。
+  sources:
+    - title: XRay.Tech
+      url: https://www.xray.tech/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: xray-setup
+  provider: XRay.Tech
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 15000
+      max: 15000
+  note: 最低3か月。設計2週間は$2,500固定。
+  sources:
+    - title: XRay.Tech
+      url: https://www.xray.tech/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: flow-digital-setup
+  provider: Flow Digital
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 1950
+      max: null
+  note: 時間パック。75分の相談は$297。
+  sources:
+    - title: Flow Digital
+      url: https://flow.digital/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: buldrr
+  provider: BULDRR AI
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 1200
+      max: 8000
+  note: 1業務$400〜1,200、複数業務$1,500〜4,500。
+  sources:
+    - title: BULDRR AI
+      url: https://buldrr.com/n8n-automation-agency-pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: buldrr-setup
+  provider: BULDRR AI
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 400
+      max: 4500
+  note: 1業務$400〜1,200、複数業務$1,500〜4,500。
+  sources:
+    - title: BULDRR AI
+      url: https://buldrr.com/n8n-automation-agency-pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: prosperspark
+  provider: ProsperSpark
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 500
+      max: null
+  note: 運用込みは月$500+、支援は月$1,560+。
+  sources:
+    - title: ProsperSpark
+      url: https://prosperspark.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: prosperspark-setup
+  provider: ProsperSpark
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 2340
+      max: null
+  note: 運用込みは月$500+、支援は月$1,560+。
+  sources:
+    - title: ProsperSpark
+      url: https://prosperspark.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: economy-ai
+  provider: Economy AI Agency
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 295
+      max: 595
+  note: 音声AI込みは月$450。
+  sources:
+    - title: Economy AI Agency
+      url: https://economyaiagency.com/pricing.html
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: economy-ai-setup
+  provider: Economy AI Agency
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 300
+      max: 500
+  note: 音声AI込みは月$450。
+  sources:
+    - title: Economy AI Agency
+      url: https://economyaiagency.com/pricing.html
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: alpenglow
+  provider: Alpenglow AI
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 250
+      max: 250
+  note: 1システムあたり。2週間の診断は$750。
+  sources:
+    - title: Alpenglow AI
+      url: https://alpenglowai.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: alpenglow-setup
+  provider: Alpenglow AI
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 1200
+      max: 1200
+  note: 1システムあたり。2週間の診断は$750。
+  sources:
+    - title: Alpenglow AI
+      url: https://alpenglowai.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: build-my-workflow
+  provider: Build My Workflow
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 997
+      max: 1497
+  note: 構築は月額に含む。7日間$1。
+  sources:
+    - title: Build My Workflow
+      url: https://www.buildmyworkflow.io/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: valuestream
+  provider: ValueStreamAI
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 1500
+      max: null
+  note: 構築欄は試行の価格。試行後は個別見積。
+  sources:
+    - title: ValueStreamAI
+      url: https://valuestreamai.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: valuestream-setup
+  provider: ValueStreamAI
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 2000
+      max: 3000
+  note: 構築欄は試行の価格。試行後は個別見積。
+  sources:
+    - title: ValueStreamAI
+      url: https://valuestreamai.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: automaton
+  provider: Automaton Agency
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 3000
+      max: 8000
+  note: 短期の入口は$2,000〜5,000。
+  sources:
+    - title: Automaton Agency
+      url: https://automatonagency.com/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: automaton-setup
+  provider: Automaton Agency
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 5000
+      max: 25000
+  note: 短期の入口は$2,000〜5,000。
+  sources:
+    - title: Automaton Agency
+      url: https://automatonagency.com/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: goodspeed-setup
+  provider: Goodspeed
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 5000
+      max: null
+  note: n8n 4本まで$5,000固定。
+  sources:
+    - title: Goodspeed
+      url: https://goodspeed.studio/n8n-agency
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: agixtech-setup
+  provider: AgixTech
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 8000
+      max: 40000
+  note: 用途1つ$8,000〜10,000、全社$30,000〜40,000+。
+  sources:
+    - title: AgixTech
+      url: https://agixtech.com/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: leftclick-setup
+  provider: LeftClick
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 10000
+      max: 50000
+  note: 最低$10,000。多くは$20,000〜50,000。
+  sources:
+    - title: LeftClick
+      url: https://leftclick.ai/faq.html
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: onit
+  provider: The Onit Studio
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 1800
+      max: 1800
+  note: 毎月1本追加。ソフト代は別。
+  sources:
+    - title: The Onit Studio
+      url: https://theonitstudio.com/resources/ai-automation-agency-pricing-small-business
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: onit-setup
+  provider: The Onit Studio
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 2500
+      max: 2500
+  note: 毎月1本追加。ソフト代は別。
+  sources:
+    - title: The Onit Studio
+      url: https://theonitstudio.com/resources/ai-automation-agency-pricing-small-business
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: human-ai-setup
+  provider: Human + AI
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 2500
+      max: 6000
+  note: 小$2,500〜3,500、中$4,000〜6,000。
+  sources:
+    - title: Human + AI
+      url: https://humanai.news/blog/ai-automation-cost-small-business-2026
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: co1771
+  provider: 1771 Co
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 1995
+      max: 1995
+  note: 診断は$995。
+  sources:
+    - title: 1771 Co
+      url: https://1771.co/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: co1771-setup
+  provider: 1771 Co
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 1995
+      max: null
+  note: 診断は$995。
+  sources:
+    - title: 1771 Co
+      url: https://1771.co/pricing
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: neu-setup
+  provider: NEU Media Group
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 3900
+      max: null
+  note: 診断$1,500、計画$4,500。
+  sources:
+    - title: NEU Media Group
+      url: https://www.neumediagroup.com/ai-consulting-cost
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: beyond-elevation
+  provider: Beyond Elevation
+  market: us
+  segment: agency-monthly
+  currency: USD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 5800
+      max: null
+  note: 8〜14週の構築。月額は週1〜2日。2週間の診断は$3,000。
+  sources:
+    - title: Beyond Elevation
+      url: https://beyondelevation.com/insights/how-much-does-an-ai-consultant-cost
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: beyond-elevation-setup
+  provider: Beyond Elevation
+  market: us
+  segment: agency-setup
+  currency: USD
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 構築
+      min: 30000
+      max: null
+  note: 8〜14週の構築。月額は週1〜2日。2週間の診断は$3,000。
+  sources:
+    - title: Beyond Elevation
+      url: https://beyondelevation.com/insights/how-much-does-an-ai-consultant-cost
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: sandlabs
+  provider: Sand Labs
+  market: au
+  segment: agency-monthly
+  currency: AUD
+  unit: month
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 月額
+      min: 1000
+      max: 1000
+  note: 構築A$0。税別・12か月契約。
+  sources:
+    - title: Sand Labs
+      url: https://sandlabs.com.au/managed-ai-agents
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25

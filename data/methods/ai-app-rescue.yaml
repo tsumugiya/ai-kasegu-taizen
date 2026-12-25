@@ -1,0 +1,39 @@
+id: ai-app-rescue
+no: 21
+name: AIで作ったアプリの修理・点検
+category: development
+icon: wrench
+summary: LovableやClaude Codeなどで作ったアプリの、安全性と不具合を直す。
+how_it_earns: 点検の固定料金と、修理・作り直しの費用。
+price:
+  jp: null
+  global:
+    currency: GBP
+    unit: project
+    min: 1950
+    max: 4950
+    note: 点検£1,950、続ける・作り直すの判断£4,950。別に開発£25,000〜
+reality: 個人がAIでアプリを作るほど頼まれる機会は増えると推定。日本の公開価格は今回見つかっていない。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 1
+  first_revenue: 2週間〜1か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - developer
+regions:
+  - uk
+evidence: official
+suited_for: 安全性と設計を見られる開発者
+risks:
+  - 点検で見つからなかった不具合の責任範囲を決める
+  - 本番データに触れる前に控えを取る
+playbook: mvp-development
+sources:
+  - title: Rocking Tech Platform Rescue
+    url: https://rockingtech.co.uk/products/platform-rescue
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

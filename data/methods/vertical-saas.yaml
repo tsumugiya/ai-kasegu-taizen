@@ -1,0 +1,44 @@
+id: vertical-saas
+no: 28
+name: 業種特化のAI SaaS
+category: product
+icon: building-2
+summary: 士業・建設・医療など、1業種の業務に合わせたAIソフトを作る。
+how_it_earns: 会社単位の月額課金。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: month
+    min: 3000
+    max: 30000
+    note: 月次売上（MRR）の自己申告の例
+reality: 業種の知識が参入の壁になる。法令対応の地味なツールで月$3,200超という例もある。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 5
+  saturation: 2
+  first_revenue: 3〜12か月
+  start_cost: under300k
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - us
+evidence: self_reported
+suited_for: 特定の業種を深く知る人
+risks:
+  - 導入の決裁に時間がかかる
+  - 業界の規制とデータの扱いを確認する
+playbook: micro-saas
+sources:
+  - title: "Indie Hackers: Leadmore AI"
+    url: https://www.indiehackers.com/post/tech/hitting-30k-mrr-with-an-ai-marketing-product-n59ORJCYjnZC61Q096UL
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: "Reddit: 法令対応の地味なSaaS"
+    url: https://www.reddit.com/r/microsaas/comments/1t3d3rc/a_boring_saas_thats_quietly_making_over_3k_mrr/
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

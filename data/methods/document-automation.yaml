@@ -1,0 +1,52 @@
+id: document-automation
+no: 5
+name: 経理・帳票の自動処理
+category: client-work
+icon: receipt
+summary: 請求書や申込書を読み取り、会計や基幹システムへ渡す流れを作る。
+how_it_earns: 試作費、本番構築費、月額の運用費。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 300000
+    max: null
+    note: 経理1業務の自動化の公開例（税抜）
+  global:
+    currency: USD
+    unit: project
+    min: 6000
+    max: 35000
+    note: 試作$6,000〜12,000、本番$12,000〜35,000（比較記事）
+reality: 書類を読む仕組みで$40Kという自己申告がある（監査なし）。例外の多さが利益を左右する。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 2
+  first_revenue: 2〜4か月
+  start_cost: under50k
+  weekly_hours_min: 10
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+  - uk
+evidence: official
+suited_for: 経理実務を知る人
+risks:
+  - 読み取りミスを人が確認する工程が必須
+  - 電子帳簿保存法などの要件は専門家に確認する
+playbook: null
+sources:
+  - title: DeC 料金プラン
+    url: https://www.dec-ai.com/plans
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: MadeByAgents 比較表
+    url: https://www.madebyagents.com/solutions/document-automation-accounting
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

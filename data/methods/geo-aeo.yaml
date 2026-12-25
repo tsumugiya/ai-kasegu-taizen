@@ -1,0 +1,56 @@
+id: geo-aeo
+no: 37
+name: GEO／AEO（AI検索対策）支援
+category: emerging
+icon: radar
+summary: ChatGPTなどの回答に会社が正しく載るよう、情報と計測を整える。
+how_it_earns: 診断の固定料金と月額の改善費。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 100000
+    max: null
+    note: 初期5万円＋月10万円（税別）、実測5万円の公開例
+  global:
+    currency: USD
+    unit: month
+    min: 1800
+    max: 23250
+    note: 市場集計の月額中央値は$6,850
+reality: 新しい分野で効果の根拠はまだ弱い。「必ず載る」とは約束できない。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 2
+  first_revenue: 1〜3か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: SEO・広報の経験者
+risks:
+  - AIの回答は毎回変わる。計測方法を先に合意する
+  - 口コミの自作など、だます手法を使わない
+playbook: geo-aeo
+sources:
+  - title: Uravation サービス料金
+    url: https://uravation.com/services/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: WebFX AI Search Optimization
+    url: https://www.webfx.com/seo/pricing/ai-search-optimization
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: First Page Sage GEO/AEO価格統計
+    url: https://firstpagesage.com/reports/geo-aeo-pricing-statistics/
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

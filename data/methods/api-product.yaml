@@ -1,0 +1,39 @@
+id: api-product
+no: 29
+name: APIの販売
+category: product
+icon: plug
+summary: データ取得や変換など、開発者が使う機能をAPIで提供する。
+how_it_earns: 月額または従量課金。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: month
+    min: 3300
+    max: null
+    note: 月次売上の自己申告1件。AI製品かは未確認
+reality: 開発者に見つけてもらうための文書と実例が営業になる。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 3
+  first_revenue: 3か月〜
+  start_cost: under50k
+  weekly_hours_min: 10
+  experience:
+    - developer
+regions:
+  - us
+evidence: self_reported
+suited_for: 開発者向けに説明できる人
+risks:
+  - 取得元の利用規約を確認する
+  - 止まると顧客のサービスも止まる
+playbook: null
+sources:
+  - title: "Reddit: SocialKit"
+    url: https://www.reddit.com/r/microsaas/comments/1utj4wv/just_hit_3300month_and_18500_users_with_my_social/
+    evidence: self_reported
+    body_checked: true
+    checked_at: 2026-12-25

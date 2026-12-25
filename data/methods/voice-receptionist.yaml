@@ -1,0 +1,46 @@
+id: voice-receptionist
+no: 3
+name: 音声AI受付の代行
+category: client-work
+icon: phone-call
+summary: 電話の一次対応や予約受付をAIに任せる仕組みを、店舗や医院に入れる。
+how_it_earns: 初期設定費と月額。通話料は別に請求することが多い。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: month
+    min: 450
+    max: null
+    note: 初期$300＋月$450の例。構築型は$8,000〜40,000+
+reality: 自分で設定できるSaaSが月$99で売られている。設定と運用の代行に価値を置く。
+margin_note: 不明（公開データなし）。通話分数で原価が増える
+estimates:
+  difficulty: 3
+  saturation: 3
+  first_revenue: 1〜2か月
+  start_cost: under50k
+  weekly_hours_min: 10
+  experience:
+    - business
+    - developer
+regions:
+  - us
+  - uk
+evidence: official
+suited_for: 店舗・予約業に縁がある人
+risks:
+  - 緊急の電話や聞き間違いへの逃げ道が要る
+  - 通話録音の同意と保管を決める
+playbook: null
+sources:
+  - title: Economy AI Agency Pricing
+    url: https://economyaiagency.com/pricing.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AgixTech Pricing
+    url: https://agixtech.com/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

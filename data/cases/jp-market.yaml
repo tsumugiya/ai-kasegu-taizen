@@ -1,0 +1,33 @@
+- id: jp-honshitsu
+  title: 事務員1人分の事務を月10万円（税別）で引き受ける「AI事務」
+  note: 株式会社本質の自社発表。月給20万円の事務員1人分が目安で、対象はリモートで完結する事務。量は棚卸しで個別に決まる。
+  kind: announcement
+  evidence: official
+  region: jp
+  channel: website
+  posted_at: 2026-12-25
+  url: https://prtimes.com/main/html/rd/p/000000004.000181263.html
+  body_checked: true
+  checked_at: 2026-12-25
+- id: jp-subsidy
+  title: デジタル化・AI導入補助金2026 通常枠は5万〜450万円
+  note: 補助率は1/2以内（条件により2/3以内）。登録されたITツールと支援事業者が条件。8次の締切は2027-01-07。
+  kind: listed
+  evidence: official
+  region: jp
+  channel: website
+  posted_at: null
+  url: https://it-shien.smrj.go.jp/applicant/subsidy/normal/
+  body_checked: true
+  checked_at: 2026-12-25
+- id: jp-jinzai
+  title: 人材開発支援助成金 中小の経費助成は75%
+  note: 実訓練10時間以上など条件が多い。令和8年度までの期間限定で、支給は保証されない。
+  kind: listed
+  evidence: official
+  region: jp
+  channel: website
+  posted_at: 2026-08-03
+  url: https://www.mhlw.go.jp/content/11800000/001731978.pdf
+  body_checked: true
+  checked_at: 2026-12-25

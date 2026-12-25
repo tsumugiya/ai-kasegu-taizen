@@ -1,0 +1,55 @@
+id: ai-audit
+no: 13
+name: 導入診断・投資効果の監査
+category: advisory
+icon: clipboard-check
+summary: どの業務にAIを入れると効くかを調べ、優先順位と費用の見立てを渡す。
+how_it_earns: 固定価格の診断料。後の契約に充当する型もある。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 30000
+    max: 1500000
+    note: 30社・50件まとめの最安〜最高側（二次情報）
+  global:
+    currency: USD
+    unit: project
+    min: 750
+    max: 5000
+reality: 入口の商品として強い。診断だけで終わっても相手に役立つ形にする。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 2
+  saturation: 2
+  first_revenue: 約1か月
+  start_cost: zero
+  weekly_hours_min: 3
+  experience:
+    - business
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 入口になる商品を作りたい人
+risks:
+  - 効果額は「試算」と書き、断定しない
+  - 無料診断が多いので、成果物の中身で差をつける
+playbook: ai-adoption-partner
+sources:
+  - title: Alpenglow AI Pricing
+    url: https://alpenglowai.com/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 1771 Co Pricing
+    url: https://1771.co/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: 国内30社・50件の料金まとめ（X長文記事）
+    url: https://x.com/llm_app_lab/status/2136003579253063856
+    evidence: secondary
+    body_checked: true
+    checked_at: 2026-12-25

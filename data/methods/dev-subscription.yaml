@@ -1,0 +1,50 @@
+id: dev-subscription
+no: 20
+name: 開発の月額定額
+category: development
+icon: repeat
+summary: 継続的に機能を足したい会社へ、開発チームを月額で提供する。
+how_it_earns: 月額の定額、または月の開発時間ごとの料金。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 400000
+    max: 800000
+    note: 月60時間40万円、120時間80万円の公開例（税抜）
+  global:
+    currency: USD
+    unit: month
+    min: 2500
+    max: 7500
+    note: 下限の公開価格。提供実績は未確認
+reality: 継続収入になる代わりに、常に一定の開発力を空けておく必要がある。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 2
+  first_revenue: 約2か月
+  start_cost: under50k
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 継続案件を回せるチーム
+risks:
+  - 同時に進める依頼数の上限を決める
+  - 担当者が抜けたときの引き継ぎが要る
+playbook: null
+sources:
+  - title: デジタルボーイ 料金表
+    url: https://bigdata-analytics.jp/lp/pricing/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: iFeo Pricing
+    url: https://ifeo.pages.dev/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

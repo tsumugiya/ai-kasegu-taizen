@@ -1,0 +1,39 @@
+id: ai-back-office
+no: 2
+name: AI事務代行（AI BPO）
+category: client-work
+icon: clipboard-list
+summary: 経理・営業・総務などの事務を、AIと人の確認でまとめて引き受ける。
+how_it_earns: 事務員の人件費と比べやすい月額で受け取る。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 100000
+    max: null
+    note: 月給20万円の事務員1人分を目安に月10万円（税別）という公開例。量は事前の棚卸しで個別に決まる
+  global: null
+reality: 「人件費と比べる」値札は伝わりやすい。一方で、引き受ける量の線引きが利益を左右する。
+margin_note: 不明（公開データなし）。確認する人の時間が主な原価になる
+estimates:
+  difficulty: 3
+  saturation: 2
+  first_revenue: 1〜3か月
+  start_cost: under300k
+  weekly_hours_min: 20
+  experience:
+    - business
+regions:
+  - jp
+evidence: official
+suited_for: 経理・営業事務・総務の実務を知る人
+risks:
+  - 「1人分」の範囲が曖昧だと作業が膨らむ。件数と例外対応を先に決める
+  - 個人情報や会計データを扱う。権限と保管の決まりが要る
+playbook: null
+sources:
+  - title: 株式会社本質「AI事務」提供開始（自社発表のプレスリリース）
+    url: https://prtimes.com/main/html/rd/p/000000004.000181263.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

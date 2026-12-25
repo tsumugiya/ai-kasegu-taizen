@@ -1,0 +1,60 @@
+id: mvp-development
+no: 19
+name: 短期固定価格のMVP開発
+category: development
+icon: rocket
+summary: 新しいサービスの最小版を、AIを使って2〜4週間で作る。
+how_it_earns: 固定価格。着手時と完成時に半分ずつ受け取る型が多い。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 150000
+    max: 8000000
+    note: 試作15万円〜、本番の単機能SaaS 400〜800万円。同じ「開発」でも中身が違う
+  global:
+    currency: USD
+    unit: project
+    min: 1800
+    max: 25000
+    note: 2〜4週間の固定価格が多い
+reality: 範囲を1つの利用の流れに絞るほど、利益と納期が安定する。
+margin_note: 不明（公開データなし）。やり直しの回数が利益を左右する
+estimates:
+  difficulty: 4
+  saturation: 3
+  first_revenue: 1〜2か月
+  start_cost: under50k
+  weekly_hours_min: 20
+  experience:
+    - developer
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 画面からDBまで1人で作れる人
+risks:
+  - 安い見積は品質確認が抜けやすい
+  - 完成の定義と修正回数を契約に書く
+playbook: mvp-development
+sources:
+  - title: NAVIGATE MVP開発
+    url: https://navigate-llc.com/mvp-development/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: FIXIT AI駆動開発の費用と期間
+    url: https://fixit.co.jp/insights/ai-driven-development-cost-and-timeline/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: HouseofMVPs Pricing
+    url: https://houseofmvps.com/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: Codeaamy MVP Studio
+    url: https://www.codeaamy.com/mvp-studio/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

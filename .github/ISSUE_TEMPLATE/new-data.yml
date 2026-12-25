@@ -1,0 +1,36 @@
+name: 手法・価格・事例の追加
+description: 新しい情報を知らせる
+title: '[追加] '
+labels: [data]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: 種類, options: [手法, 公開価格, 事例, 手順書] }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: 出典のURL, description: https で始まる、公開されているページ, placeholder: 'https://' }
+    validations: { required: true }
+  - type: input
+    id: checked
+    attributes: { label: 自分で開いて確認した日, placeholder: '2026-12-25' }
+    validations: { required: true }
+  - type: dropdown
+    id: evidence
+    attributes: { label: 出典の信頼度, options: [公式, 報道, 自己申告, 二次, 推定] }
+    validations: { required: true }
+  - type: textarea
+    id: facts
+    attributes: { label: 事実の要点, description: 本文を写さず、数字と条件を自分の言葉で書いてください }
+    validations: { required: true }
+  - type: textarea
+    id: interest
+    attributes: { label: 利害関係, description: '自社、取引先、紹介料など。なければ「なし」' }
+    validations: { required: true }
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - { label: 個人情報、顧客名、秘密情報を書いていません, required: true }
+        - { label: 想像で作った数字や事例ではありません, required: true }

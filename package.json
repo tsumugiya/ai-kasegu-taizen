@@ -1,0 +1,56 @@
+{
+  "name": "ai-kasegu-taizen",
+  "version": "0.1.0",
+  "description": "AIで稼ぐ方法を、出典つきのデータで見比べて試せるオープンソースの図鑑",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://ai-taizen.tsumugiya-it.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tsumugiya/ai-kasegu-taizen.git"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node schemas/validate.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "typecheck": "astro check",
+    "build": "npm run validate && astro build",
+    "preview": "astro preview",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/starlight": "^0.43.4",
+    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/line-seed-jp": "^5.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

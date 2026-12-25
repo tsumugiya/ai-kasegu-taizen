@@ -1,0 +1,259 @@
+- id: autonote
+  provider: AUTOMATION NOTE
+  market: jp
+  segment: automation
+  currency: JPY
+  unit: project
+  tax: included
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: n8n新規1本
+      min: 132000
+      max: 132000
+    - name: 既存の診断
+      min: 38000
+      max: 38000
+  note: 10営業日。8ステップ・接続3つ以内。API・サーバー代は別。
+  sources:
+    - title: AUTOMATION NOTE
+      url: https://automation-note.com/services/n8n-implementation/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: dec-build
+  provider: DeC
+  market: jp
+  segment: automation
+  currency: JPY
+  unit: project
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: お試し2週間
+      min: 50000
+      max: 50000
+    - name: 1業務パック
+      min: 200000
+      max: 200000
+    - name: 経理1業務
+      min: 300000
+      max: null
+  note: AI利用料は別。
+  sources:
+    - title: DeC
+      url: https://www.dec-ai.com/plans
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: fyve-build
+  provider: Fyve
+  market: jp
+  segment: automation
+  currency: JPY
+  unit: project
+  tax: exempt
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 1業務の自動化
+      min: 300000
+      max: 450000
+    - name: 自動化開発
+      min: 600000
+      max: null
+    - name: AIシステム開発
+      min: 1000000
+      max: null
+  note: 着手時50%・完了時50%。
+  sources:
+    - title: Fyve
+      url: https://fyve.co.jp/ai-advisor/services
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: uravation-build
+  provider: Uravation
+  market: jp
+  segment: automation
+  currency: JPY
+  unit: project
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: AI社員構築代行
+      min: 500000
+      max: 3000000
+  note: 別に月次保守。手順書つきで引き継ぐ。
+  sources:
+    - title: Uravation
+      url: https://uravation.com/services/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: navigate
+  provider: NAVIGATE
+  market: jp
+  segment: mvp
+  currency: JPY
+  unit: project
+  tax: unknown
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: MVP・試作
+      min: 150000
+      max: null
+  note: 最短2週間。
+  sources:
+    - title: NAVIGATE
+      url: https://navigate-llc.com/mvp-development/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: digitalboy-build
+  provider: デジタルボーイ
+  market: jp
+  segment: mvp
+  currency: JPY
+  unit: project
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 検証（PoC）
+      min: 500000
+      max: 3000000
+    - name: 小規模の本番
+      min: 1500000
+      max: 3500000
+    - name: 業務自動化
+      min: 1200000
+      max: 3000000
+    - name: AIチャットボット
+      min: 2500000
+      max: null
+  note: 料金表の版は2026年11月。
+  sources:
+    - title: デジタルボーイ
+      url: https://bigdata-analytics.jp/lp/pricing/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: fixit
+  provider: FIXIT
+  market: jp
+  segment: mvp
+  currency: JPY
+  unit: project
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 単機能SaaS
+      min: 4000000
+      max: 8000000
+    - name: ミドル規模
+      min: 8000000
+      max: 20000000
+    - name: 大規模
+      min: 20000000
+      max: 45000000
+  note: 自社の案件の幅として記載。3週間〜6か月。
+  sources:
+    - title: FIXIT
+      url: https://fixit.co.jp/insights/ai-driven-development-cost-and-timeline/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: uravation-training
+  provider: Uravation
+  market: jp
+  segment: training
+  currency: JPY
+  unit: person
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 6時間
+      min: 200000
+      max: 200000
+    - name: 12時間
+      min: 400000
+      max: 400000
+  note: 1名あたりの研修料。
+  sources:
+    - title: Uravation
+      url: https://uravation.com/services/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: fyve-training
+  provider: Fyve
+  market: jp
+  segment: training
+  currency: JPY
+  unit: person
+  tax: exempt
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 研修（5名から）
+      min: 100000
+      max: null
+  note: 1名あたりの研修料。
+  sources:
+    - title: Fyve
+      url: https://fyve.co.jp/claude-code/services
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: airaku
+  provider: Ai-Raku
+  market: jp
+  segment: training
+  currency: JPY
+  unit: project
+  tax: excluded
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 複数日程
+      min: 2000000
+      max: null
+  note: 1社あたり。助成の支給は保証されない。
+  sources:
+    - title: Ai-Raku
+      url: https://ai-raku.com/service/training/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25
+- id: boostx-training
+  provider: BoostX
+  market: jp
+  segment: training
+  currency: JPY
+  unit: project
+  tax: included
+  min_term: null
+  initial_cost: null
+  plans:
+    - name: 基礎
+      min: 330000
+      max: 330000
+    - name: 実践
+      min: 550000
+      max: 550000
+    - name: 研修＋定着3か月
+      min: 1100000
+      max: null
+  note: 1社あたり。
+  sources:
+    - title: BoostX
+      url: https://boostx-inc.com/ai-advisor/
+      evidence: official
+      body_checked: true
+      checked_at: 2026-12-25

@@ -1,0 +1,40 @@
+id: offshore-team
+no: 25
+name: オフショアのAI開発要員
+category: development
+icon: globe
+summary: 海外の開発者を集め、品質管理と通訳を引き受ける。
+how_it_earns: 時間単価の差額と管理料。
+price:
+  jp: null
+  global:
+    currency: USD
+    unit: hour
+    min: 25
+    max: 93
+    note: フィリピン$25〜40+。上限はインドネシア上級の検索要約
+reality: 単価の差だけでは続かない。要件を翻訳し、品質を見る力が商品になる。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 3
+  first_revenue: 1〜3か月
+  start_cost: under300k
+  weekly_hours_min: 20
+  experience:
+    - business
+    - developer
+regions:
+  - sea
+evidence: official
+suited_for: 多言語で管理できる会社
+risks:
+  - 情報の持ち出しと委託先の管理を決める
+  - 為替で利益が変わる
+playbook: null
+sources:
+  - title: Full Scale フィリピンのAI開発者単価
+    url: https://fullscale.io/blog/ai-developer-rates-philippines/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

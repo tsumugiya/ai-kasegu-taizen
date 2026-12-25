@@ -1,0 +1,20 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { REPO_URL } from '@/config/site';
+const { app } = Astro.locals.starlightRoute.entry.data;
+---
+{!app && <Default />}
+<footer class:list={['app not-content border-t border-line text-sm', app ? 'mt-24' : 'mt-12']}>
+	<div class:list={['flex flex-col gap-6 py-10 md:flex-row md:justify-between', app && 'wrap']}>
+		<div class="max-w-md">
+			<p class="font-bold text-ink">AIで稼ぐ方法大全</p>
+			<p class="mt-2 text-ink-3">掲載している金額は公開価格や報告値で、収益を保証するものではありません。難易度・混み具合は編集部の推定です。</p>
+		</div>
+		<nav class="grid grid-cols-2 gap-x-10 gap-y-2 font-bold" aria-label="サイト情報">
+			<a class="hover:text-brand-ink" href="/guide/data/">データの読み方</a>
+			<a class="hover:text-brand-ink" href={REPO_URL}>GitHub</a>
+			<a class="hover:text-brand-ink" href="/guide/contribute/">情報を追加する</a>
+			<a class="hover:text-brand-ink" href="/guide/privacy/">外部サービスについて</a>
+		</nav>
+	</div>
+</footer>

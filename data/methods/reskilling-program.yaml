@@ -1,0 +1,39 @@
+id: reskilling-program
+no: 15
+name: 社内の学び直し（継続研修）
+category: advisory
+icon: graduation-cap
+summary: 数か月かけて、部署ごとの課題と成果物に付き合う研修を続ける。
+how_it_earns: 期間契約の研修料と定着支援料。
+price:
+  jp:
+    currency: JPY
+    unit: project
+    min: 1100000
+    max: null
+    note: 研修＋定着3か月の公開例（税込）
+  global: null
+reality: 単発研修の次に提案しやすい。海外の公開価格は今回見つかっていない。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 2
+  first_revenue: 2〜3か月
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - business
+regions:
+  - jp
+evidence: official
+suited_for: 研修会社・教育の経験者
+risks:
+  - 受講者の業務時間を確保できないと止まる
+  - 成果物の評価基準を先に決める
+playbook: null
+sources:
+  - title: BoostX AI顧問・研修
+    url: https://boostx-inc.com/ai-advisor/
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

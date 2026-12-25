@@ -1,0 +1,99 @@
+- id: cn-drama
+  title: "中国: AI短劇の制作原価は1分約1,000元"
+  note: 漫画風は約1.5万元から約1,000元へ下がったという。
+  kind: reported
+  evidence: press
+  region: cn
+  channel: news
+  posted_at: 2026-03-13
+  url: https://finance.sina.com.cn/wm/2026-03-13/doc-inhqvxrm4033819.shtml
+  body_checked: true
+  checked_at: 2026-12-25
+- id: cn-hit
+  title: "中国: 再生1億回を超えた新作は0.47%"
+  note: 2026年上半期の新作22.19万本のうち1,055本。
+  kind: secondary
+  evidence: secondary
+  region: cn
+  channel: news
+  posted_at: null
+  url: https://www.woshipm.com/ai/6473856.html
+  body_checked: true
+  checked_at: 2026-12-25
+- id: cn-flow
+  title: "中国: AI実写風短劇は総費用の約70%が集客費"
+  note: 個人の整理記事。
+  kind: secondary
+  evidence: secondary
+  region: cn
+  channel: news
+  posted_at: null
+  url: https://juejin.cn/post/7721000411993735211
+  body_checked: true
+  checked_at: 2026-12-25
+- id: cn-xianyu
+  title: "中国: フリマで受けたAI関連の仕事 半年981.6万件"
+  note: 提供者の月平均の成約額は約897元。検索結果の要約で確認。
+  kind: secondary
+  evidence: secondary
+  region: cn
+  channel: news
+  posted_at: 2026-07-29
+  url: https://www.news.cn/tech/20260729/3ba4f5d1aaf044229b890f40ce52f492/c.html
+  body_checked: false
+  checked_at: 2026-12-25
+- id: in-wa
+  title: "インド: WhatsApp運用代行は月25,000ルピーから"
+  note: 入口はWhatsApp。中位は月55,000ルピー。
+  kind: listed
+  evidence: official
+  region: in
+  channel: website
+  posted_at: null
+  url: https://edesy.in/services/managed-whatsapp-automation
+  body_checked: true
+  checked_at: 2026-12-25
+- id: in-agent
+  title: "インド: 中小向け導入は初期49,999ルピーから"
+  note: 月14,999ルピーから。同業者の記事。
+  kind: secondary
+  evidence: secondary
+  region: in
+  channel: website
+  posted_at: null
+  url: https://www.mayankdigitallabs.in/blog/ai-agents-for-small-business-india-2026
+  body_checked: true
+  checked_at: 2026-12-25
+- id: sea-ph
+  title: "フィリピン: AI開発者は時給$25〜40+"
+  note: 初級・中級・上級・主任で段階がある。
+  kind: listed
+  evidence: official
+  region: sea
+  channel: website
+  posted_at: null
+  url: https://fullscale.io/blog/ai-developer-rates-philippines/
+  body_checked: true
+  checked_at: 2026-12-25
+- id: eu-act
+  title: "欧州: AI Act対応は中小で €5,000〜25,000"
+  note: 利用する側だけの中小企業の初年度の目安。
+  kind: secondary
+  evidence: secondary
+  region: eu
+  channel: website
+  posted_at: null
+  url: https://www.aiactblog.nl/en/posts/what-does-eu-ai-act-compliance-cost-realistic-numbers
+  body_checked: true
+  checked_at: 2026-12-25
+- id: eu-omnibus
+  title: "欧州: 高リスクAIの適用は2027-12-02へ延期"
+  note: 製品に組み込む型は2028-08-02。知識確保の義務が変わったかは未確認。
+  kind: listed
+  evidence: official
+  region: eu
+  channel: website
+  posted_at: null
+  url: https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai
+  body_checked: true
+  checked_at: 2026-12-25

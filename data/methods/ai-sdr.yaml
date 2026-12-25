@@ -1,0 +1,50 @@
+id: ai-sdr
+no: 4
+name: 営業代行AI（見込み客・アポ）
+category: client-work
+icon: send
+summary: 見込み客のリスト作りから送信・日程調整までを、AIと人で回す。
+how_it_earns: 月額の運用費、または商談1件ごとの成果報酬。
+price:
+  jp:
+    currency: JPY
+    unit: month
+    min: 300000
+    max: 1200000
+    note: 営業の実務まで含む顧問の公開例。成功報酬はアポ3〜5万円という相場の引用あり
+  global:
+    currency: USD
+    unit: month
+    min: 2500
+    max: null
+    note: 丸ごと運用の公開例。従量は1人$1.50
+reality: 成果報酬は「有望な見込み客」の定義を先に決めないともめる。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 3
+  saturation: 3
+  first_revenue: 1〜3か月
+  start_cost: under50k
+  weekly_hours_min: 10
+  experience:
+    - business
+regions:
+  - jp
+  - us
+evidence: official
+suited_for: 営業経験者
+risks:
+  - 迷惑メール規制と送信先の同意を確認する
+  - 成果の定義で争いになりやすい
+playbook: null
+sources:
+  - title: AIgear AI顧問の料金解説
+    url: https://www.aigear.jp/blog/ai-komon-ryokin-soba.html
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25
+  - title: AiSDR Pricing
+    url: https://aisdr.com/pricing
+    evidence: official
+    body_checked: true
+    checked_at: 2026-12-25

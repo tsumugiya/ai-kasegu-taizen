@@ -1,0 +1,31 @@
+id: newsletter-ads
+no: 35
+name: AIニュースレターの広告
+category: content
+icon: newspaper
+summary: 特定の分野の読者に向けて情報を届け、広告枠を売る。
+how_it_earns: 広告枠の販売。
+price:
+  jp: null
+  global: null
+reality: 大手は1枠最大$18,000という情報があるが、検索結果の要約。始めたばかりの媒体の参考にはならない。
+margin_note: 不明（公開データなし）
+estimates:
+  difficulty: 4
+  saturation: 3
+  first_revenue: 6か月〜
+  start_cost: zero
+  weekly_hours_min: 10
+  experience:
+    - beginner
+    - business
+    - developer
+regions:
+  - us
+evidence: estimate
+suited_for: 書き続けられる専門家
+risks:
+  - 広告には「広告」と分かる表示をする
+  - 読者が増えるまで収入がほぼない
+playbook: null
+sources: []

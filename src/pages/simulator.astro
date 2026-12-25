@@ -1,0 +1,10 @@
+---
+import AppPage from '@/components/AppPage.astro';
+import Simulator from '@/components/islands/Simulator';
+---
+<AppPage title="収益シミュレーター" description="単価、件数、時間を動かして、利益と実効時給、損益分岐を試算します。" heading="手元に残るのは、いくら？" lead="単価や件数を動かすと、利益と実効時給がその場で変わります。まず型を1つ選んでください。">
+	<div class="wrap">
+		<Simulator client:load />
+		<p class="mt-8 max-w-3xl text-sm text-ink-3">利益は「月商−原価−固定費」、実効時給は「利益÷（作業＋商談＋その他の時間）」で計算しています。税金、社会保険料、入金の遅れ、返金は含みません。</p>
+	</div>
+</AppPage>
