@@ -4,6 +4,7 @@ import { Badge, EvidenceBadge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { Input, Select } from '../ui/field';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
+import { replaceUrl, trackEvent } from '@/lib/analytics';
 import { money, toYen, yen } from '@/lib/format';
 import { EVIDENCE, EVIDENCE_KEYS, KIND, REGION } from '@/lib/labels';
 import type { CaseItem, Evidence, Fx } from '@/lib/types';
@@ -25,7 +26,7 @@ export default function CaseBoard({ cases, fx }: { cases: Record<string, CaseIte
     if (!ready) return;
     const p = new URLSearchParams();
     if (g !== 'all') p.set('g', g); if (ev) p.set('ev', ev); if (q) p.set('q', q);
-    history.replaceState(history.state, '', `${location.pathname}${p.size ? `?${p}` : ''}`); setLimit(PAGE);
+    replaceUrl(`${location.pathname}${p.size ? `?${p}` : ''}`); setLimit(PAGE);
   }, [g, ev, q, ready]);
   const rows = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -35,13 +36,17 @@ export default function CaseBoard({ cases, fx }: { cases: Record<string, CaseIte
     if (sort === 'revenue') list.sort((a, b) => (b.monthly_revenue?.amount ?? -1) - (a.monthly_revenue?.amount ?? -1));
     return list;
   }, [cases, g, ev, q, sort]);
+  const filter = (name: 'category' | 'evidence' | 'sort', value: string, apply: (v: string) => void) => {
+    apply(value);
+    trackEvent('filter_change', { list: 'cases', filter_name: name, filter_value: value || 'all' });
+  };
   return (
     <div>
-      <Tabs value={g} onValueChange={setG}><TabsList aria-label="情報の種類">{GROUPS.map(([k, l]) => <TabsTrigger key={k} value={k} aria-controls="case-list">{l}<span className="num text-xs opacity-90">{k === 'all' ? Object.values(cases).flat().length : cases[k]?.length}</span></TabsTrigger>)}</TabsList></Tabs>
+      <Tabs value={g} onValueChange={(v) => filter('category', v, setG)}><TabsList aria-label="情報の種類">{GROUPS.map(([k, l]) => <TabsTrigger key={k} value={k} aria-controls="case-list">{l}<span className="num text-xs opacity-90">{k === 'all' ? Object.values(cases).flat().length : cases[k]?.length}</span></TabsTrigger>)}</TabsList></Tabs>
       <div className="mt-5 grid grid-cols-2 items-end gap-3 md:grid-cols-[1fr_12rem_12rem]">
         <div className="relative col-span-2 md:col-span-1"><Search className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-ink-3" aria-hidden /><Input type="search" className="pl-10" value={q} onChange={(e) => setQ(e.target.value)} placeholder="事例を検索" aria-label="事例を検索" /></div>
-        <Select label="出典の信頼度" value={ev} onChange={(e) => setEv(e.target.value)}><option value="">すべて</option>{EVIDENCE_KEYS.map((k) => <option key={k} value={k}>{EVIDENCE[k].label}</option>)}</Select>
-        <Select label="並び順" value={sort} onChange={(e) => setSort(e.target.value)}><option value="default">種類ごと</option><option value="new">新しい順</option><option value="views">表示回数順</option><option value="revenue">月次売上順</option></Select>
+        <Select label="出典の信頼度" value={ev} onChange={(e) => filter('evidence', e.target.value, setEv)}><option value="">すべて</option>{EVIDENCE_KEYS.map((k) => <option key={k} value={k}>{EVIDENCE[k].label}</option>)}</Select>
+        <Select label="並び順" value={sort} onChange={(e) => filter('sort', e.target.value, setSort)}><option value="default">種類ごと</option><option value="new">新しい順</option><option value="views">表示回数順</option><option value="revenue">月次売上順</option></Select>
       </div>
       <p className="mt-5 text-sm" aria-live="polite"><b className="num text-lg text-ink">{rows.length}</b>件</p>
       <ul id="case-list" className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">

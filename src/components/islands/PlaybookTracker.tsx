@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { CalendarDays, Check, ChevronDown, PartyPopper, RotateCcw, Target, Wallet } from 'lucide-react';
 import { Button } from '../ui/button';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
 import { readProgress, writeProgress } from '@/lib/progress';
 
@@ -20,7 +21,12 @@ export default function PlaybookTracker({ slug, playbook }: { slug: string; play
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
   const commit = (d: string[]) => { setDone(d); setSaved(writeProgress(slug, d)); };
-  const toggle = (id: string) => commit(done.includes(id) ? done.filter((x) => x !== id) : [...done, id]);
+  const toggle = (id: string, step: number) => {
+    const checked = !done.includes(id);
+    const next = checked ? [...done, id] : done.filter((x) => x !== id);
+    commit(next);
+    trackEvent('playbook_check', { playbook: slug, checked, step_number: step, done_count: next.length, total_count: all.length });
+  };
   const pct = Math.round((done.length / all.length) * 100);
   return (
     <MotionConfig reducedMotion="user">
@@ -58,7 +64,7 @@ export default function PlaybookTracker({ slug, playbook }: { slug: string; play
                       return (
                         <li key={x.id}>
                           <label className="flex cursor-pointer items-start gap-3 rounded-xl px-2 py-2.5 text-[0.95rem] hover:bg-hover">
-                            <input type="checkbox" checked={on} onChange={() => toggle(x.id)} className="peer sr-only" />
+                            <input type="checkbox" checked={on} onChange={() => toggle(x.id, i + 1)} className="peer sr-only" />
                             <span className={cn('mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand', on ? 'border-brand bg-brand text-on-brand' : 'border-ink-3')}>{on && <Check className="size-4 [stroke-width:3.5]" aria-hidden />}</span>
                             <span className={on ? 'text-ink-3 line-through' : 'text-ink'}>{x.text}</span>
                           </label>

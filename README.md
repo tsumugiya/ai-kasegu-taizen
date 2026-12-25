@@ -24,6 +24,8 @@ npm run build      # 検証してから dist/ に書き出し
 npm run preview    # 書き出した結果を確認（検索はこちらで動きます）
 ```
 
+アクセス解析（Google アナリティクス 4）は初期状態で無効です。使う場合だけ、ビルド時の環境変数か `.env` に `PUBLIC_GA_MEASUREMENT_ID` として自分の測定IDを設定してください（[.env.example](./.env.example)）。
+
 | コマンド | 内容 |
 | --- | --- |
 | `npm run typecheck` | 型の検査 |
