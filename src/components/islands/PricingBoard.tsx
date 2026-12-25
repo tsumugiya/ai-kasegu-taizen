@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Card } from '../ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { RangeChart, type RangeRow } from './RangeChart';
+import { replaceUrl } from '@/lib/analytics';
 
 export interface PricingData {
   advisory: RangeRow[]; projects: RangeRow[]; training: RangeRow[];
@@ -23,7 +24,7 @@ function Panel({ title, lead, children }: { title: string; lead: string; childre
 export default function PricingBoard({ data }: { data: PricingData }) {
   const [tab, setTab] = useState('jp');
   useEffect(() => { const t = new URLSearchParams(location.search).get('tab'); if (TABS.some(([k]) => k === t)) setTab(t!); }, []);
-  const change = (t: string) => { setTab(t); history.replaceState(history.state, '', t === 'jp' ? location.pathname : `?tab=${t}`); };
+  const change = (t: string) => { setTab(t); replaceUrl(t === 'jp' ? location.pathname : `?tab=${t}`); };
   return (
     <Tabs value={tab} onValueChange={change}>
       <TabsList aria-label="比べる範囲" className="mb-6">{TABS.map(([k, l]) => <TabsTrigger key={k} value={k} className="px-5">{l}</TabsTrigger>)}</TabsList>

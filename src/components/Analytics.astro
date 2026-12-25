@@ -1,0 +1,55 @@
+---
+// PUBLIC_GA_MEASUREMENT_ID が空なら何も出力しない。
+// Astro がまとめる <script> は条件で外せないため、ここはすべて is:inline にする。
+import { GA_ID } from '@/lib/analytics';
+---
+{GA_ID && (
+	<>
+		<script is:inline async data-ga src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+		<script is:inline>
+			(() => {
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = function () { window.dataLayer.push(arguments); };
+				const id = new URL(document.querySelector('script[data-ga]').src).searchParams.get('id');
+
+				// 検索語つきの URL で開いたページは計測しない。
+				// GA4 の「サイト内検索」の自動計測が、アドレスから検索語を読み取って送るため。
+				const query = new URLSearchParams(location.search);
+				if (['q', 's', 'search', 'query', 'keyword'].some((k) => query.has(k))) window[`ga-disable-${id}`] = true;
+
+				// 絞り込みの条件や試算の入力値を送らないように、utm_ 以外のクエリと # を落とす。
+				const clean = (value) => {
+					const url = new URL(value);
+					const keep = new URLSearchParams([...url.searchParams].filter(([k]) => k.startsWith('utm_'))).toString();
+					return url.origin + url.pathname + (keep ? `?${keep}` : '');
+				};
+
+				// 順番が大事。Google タグの管理画面の設定によっては、下の config に渡した値が無視され、
+				// 自動計測が先に動く。そのため、すべて 'js' と 'config' より前の consent と set で指定する。
+				gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+				gtag('set', {
+					allow_google_signals: false,
+					allow_ad_personalization_signals: false,
+					page_location: clean(location.href),
+					...(document.referrer && { page_referrer: clean(document.referrer) }),
+				});
+				gtag('js', new Date());
+				gtag('config', id);
+
+				// 図鑑の手法ページへのリンクと、外部サイトへのリンク（送るのはドメイン名だけ）
+				const onClick = (e) => {
+					if (e.type === 'auxclick' && e.button !== 1) return;
+					const a = e.target instanceof Element && e.target.closest('a[href]');
+					if (!a) return;
+					const url = new URL(a.href, location.href);
+					if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+					if (url.host !== location.host) return gtag('event', 'outbound_click', { link_domain: url.hostname });
+					const method = url.pathname.match(/^\/methods\/([a-z0-9-]+)\/$/);
+					if (method) gtag('event', 'method_open', { method_id: method[1] });
+				};
+				addEventListener('click', onClick, true);
+				addEventListener('auxclick', onClick, true);
+			})();
+		</script>
+	</>
+)}

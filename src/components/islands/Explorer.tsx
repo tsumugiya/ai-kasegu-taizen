@@ -9,6 +9,7 @@ import { catColor, catVars, IconTile } from '../ui/method-icon';
 import { Sheet } from '../ui/sheet';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { MethodDetail, PriceRow } from './MethodDetail';
+import { replaceUrl, trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
 import { CATEGORY, CATEGORY_KEYS, DIFFICULTY, EVIDENCE, EVIDENCE_KEYS, REGION, SATURATION, START_COST } from '@/lib/labels';
 import { answered, match, type Answers, type Budget, type Experience } from '@/lib/match';
@@ -37,8 +38,11 @@ function writeUrl(s: State) {
   const p = new URLSearchParams();
   for (const k of Object.keys(DEFAULT) as (keyof State)[]) if (s[k] !== DEFAULT[k]) p.set(k, s[k]);
   const q = p.toString();
-  history.replaceState(history.state, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+  replaceUrl(`${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
 }
+
+const QUESTION_EVENT = { b: 'budget', e: 'skill', h: 'time' } as const;
+const FILTER_EVENT = { cat: 'category', region: 'region', ev: 'evidence', sort: 'sort', cost: 'start_cost' } as const;
 
 const QUESTIONS: { key: 'b' | 'e' | 'h'; title: string; options: { value: string; label: string; icon: LucideIcon }[] }[] = [
   { key: 'b', title: '最初に使えるお金', options: [{ value: 'zero', label: '0円', icon: Sprout }, { value: 'under50k', label: '〜5万円', icon: Coins }, { value: 'under300k', label: '〜30万円', icon: Wallet }, { value: 'corporate', label: '法人予算', icon: Building2 }] },
@@ -56,14 +60,21 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
   useEffect(() => { if (ready) writeUrl(s); }, [s, ready]);
   const set = (patch: Partial<State>) => setS((o) => ({ ...o, ...patch }));
 
+  const filter = (key: keyof typeof FILTER_EVENT, value: string) => {
+    set({ [key]: value });
+    trackEvent('filter_change', { list: 'methods', filter_name: FILTER_EVENT[key], filter_value: value || 'all' });
+  };
+
   const answers: Answers = { budget: (s.b || undefined) as Budget | undefined, experience: (s.e || undefined) as Experience | undefined, hours: s.h ? (Number(s.h) as 3 | 10 | 20) : undefined };
   const diagnosing = answered(answers);
-  const answer = (key: 'b' | 'e' | 'h', value: string) =>
+  const answer = (key: 'b' | 'e' | 'h', value: string) => {
+    if (s[key] !== value) trackEvent('diagnosis_select', { question: QUESTION_EVENT[key], value });
     setS((o) => {
       const next = { ...o, [key]: o[key] === value ? '' : value };
       const any = next.b || next.e || next.h;
       return { ...next, sort: any ? 'match' : o.sort === 'match' ? 'no' : o.sort };
     });
+  };
 
   const { rows, counts } = useMemo(() => {
     const words = s.q.toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean);
@@ -94,7 +105,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
   const dirty = diagnosing || activeFilters > 0 || s.q !== '' || s.cat !== 'all';
   const reset = () => setS({ ...DEFAULT });
   const share = async () => {
-    try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* 許可がないときは何もしない */ }
+    try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); trackEvent('share_filter_copy', { filter_count: activeFilters + [diagnosing, s.cat !== 'all', s.q !== ''].filter(Boolean).length }); } catch { /* 許可がないときは何もしない */ }
   };
   const selected = methods.find((m) => m.id === s.m);
   const usedRegions = Object.keys(REGION).filter((r) => methods.some((m) => m.regions.includes(r as never)));
@@ -104,13 +115,13 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
       <Select label="難易度（推定）" value={s.diff} onChange={(e) => set({ diff: e.target.value })}>
         <option value="">すべて</option>{[1, 2, 3, 4].map((d) => <option key={d} value={d}>{DIFFICULTY[d]}{d > 1 ? 'まで' : ''}</option>)}
       </Select>
-      <Select label="地域" value={s.region} onChange={(e) => set({ region: e.target.value })}>
+      <Select label="地域" value={s.region} onChange={(e) => filter('region', e.target.value)}>
         <option value="">すべて</option>{usedRegions.map((r) => <option key={r} value={r}>{REGION[r]}</option>)}
       </Select>
-      <Select label="出典の信頼度" value={s.ev} onChange={(e) => set({ ev: e.target.value })}>
+      <Select label="出典の信頼度" value={s.ev} onChange={(e) => filter('ev', e.target.value)}>
         <option value="">すべて</option>{EVIDENCE_KEYS.filter((k) => methods.some((m) => m.evidence === k)).map((k) => <option key={k} value={k}>{EVIDENCE[k].label}</option>)}
       </Select>
-      <Select label="初期費用（推定）" value={s.cost} onChange={(e) => set({ cost: e.target.value })}>
+      <Select label="初期費用（推定）" value={s.cost} onChange={(e) => filter('cost', e.target.value)}>
         <option value="">すべて</option>{Object.entries(START_COST).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </Select>
     </>
@@ -165,7 +176,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
           <h2 id="zukan-title" className="text-2xl font-extrabold md:text-3xl">稼ぎ方図鑑</h2>
           <Button variant="outline" size="sm" onClick={share}>{copied ? <Check aria-hidden /> : <Link2 aria-hidden />}{copied ? 'コピーしました' : 'この条件のリンクをコピー'}</Button>
         </div>
-        <Tabs value={s.cat} onValueChange={(cat) => set({ cat })} className="mt-6">
+        <Tabs value={s.cat} onValueChange={(cat) => filter('cat', cat)} className="mt-6">
           <TabsList aria-label="カテゴリ">
             {(['all', ...CATEGORY_KEYS] as const).map((c) => (
               <TabsTrigger key={c} value={c} aria-controls="zukan-list">
@@ -186,7 +197,7 @@ export default function Explorer({ methods, fx }: { methods: Method[]; fx: Fx })
         <div className="mt-6 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
           <p aria-live="polite"><b className="num text-lg text-ink">{rows.length}</b>件を表示{dirty && <button type="button" className="ml-3 font-bold text-brand-ink underline underline-offset-4" onClick={reset}>条件をすべて外す</button>}</p>
           <label className="flex items-center gap-2 text-xs font-bold text-ink-3">並び順
-            <select value={s.sort} onChange={(e) => set({ sort: e.target.value })} className="h-9 rounded-lg border border-line bg-surface px-2 text-sm font-bold text-ink dark:bg-hover [&>option]:bg-surface">
+            <select value={s.sort} onChange={(e) => filter('sort', e.target.value)} className="h-9 rounded-lg border border-line bg-surface px-2 text-sm font-bold text-ink dark:bg-hover [&>option]:bg-surface">
               {diagnosing && <option value="match">おすすめ度</option>}<option value="no">図鑑番号</option><option value="easy">やさしい順</option><option value="quiet">すいている順</option>
             </select>
           </label>

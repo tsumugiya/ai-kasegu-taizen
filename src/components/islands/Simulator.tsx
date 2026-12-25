@@ -5,6 +5,7 @@ import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { SliderField } from '../ui/field';
 import { useWidth } from './RangeChart';
+import { replaceUrl, trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
 import { yen, yenExact } from '@/lib/format';
 import { simulate, type Inputs } from '@/lib/simulate';
@@ -46,7 +47,7 @@ export default function Simulator() {
     const q = new URLSearchParams();
     if (pid !== 'partner') q.set('p', pid);
     for (const k of KEYS) if (v[k] !== p.values[k]) { q.set('p', pid); q.set(k, String(v[k])); }
-    history.replaceState(history.state, '', `${location.pathname}${q.size ? `?${q}` : ''}`);
+    replaceUrl(`${location.pathname}${q.size ? `?${q}` : ''}`);
   }, [v, pid, ready, p]);
   const set = (k: keyof Inputs) => (n: number) => setV((o) => ({ ...o, [k]: n }));
   const r = useMemo(() => simulate(v), [v]);
@@ -57,7 +58,7 @@ export default function Simulator() {
     <div>
       <div role="group" aria-label="稼ぎ方の型" className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:px-0">
         {PRESETS.map((x) => (
-          <button key={x.id} type="button" aria-pressed={x.id === pid} onClick={() => { setPid(x.id); setV(x.values); }}
+          <button key={x.id} type="button" aria-pressed={x.id === pid} onClick={() => { if (x.id !== pid) trackEvent('simulator_preset', { preset: x.id }); setPid(x.id); setV(x.values); }}
             className={cn('flex w-36 shrink-0 flex-col items-start gap-3 rounded-xl border p-4 text-left text-sm font-bold transition-colors md:w-auto', x.id === pid ? 'border-brand bg-brand-soft text-ink ring-1 ring-brand ring-inset [&>svg]:text-brand-ink' : 'border-line bg-surface text-ink-2 shadow-card hover:border-line-strong hover:text-ink [&>svg]:text-ink-3')}>
             <x.icon className="size-5" aria-hidden /><span className="jp-break">{x.name}</span>
           </button>

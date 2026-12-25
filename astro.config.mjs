@@ -24,6 +24,7 @@ export default defineConfig({
         { label: 'このサイトについて', items: [{ autogenerate: { directory: 'guide' } }] },
       ],
       components: {
+        Head: override('Head'),
         Header: override('Header'),
         PageFrame: override('PageFrame'),
         ContentPanel: override('ContentPanel'),
